@@ -175,8 +175,9 @@ footer{color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
 .pull{background:linear-gradient(135deg,#14365f,#0d5666);color:#fff;border-radius:22px;padding:28px}.pull h2{color:#fff}.pull p{color:#e5edf6;line-height:1.62}.pull strong{color:#fff}
 .pull-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0 0;padding:0;list-style:none}
 .pull-grid li{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:13px;text-align:center;font-size:15px;line-height:1.35}
-.modlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.mod{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px;min-height:200px}
+.modlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mod{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:10px;min-height:118px}
+.mod .mbig{font:700 24px/1.1 Caladea,Cambria,Georgia,serif;color:var(--lnavy2)}
 .mod .mno{font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--lorange)}
 .mod h3{margin:0;font:700 19px/1.25 Caladea,Cambria,Georgia,serif;color:var(--lnavy2)}
 .mod p{margin:0;color:#566170;font-size:15px;line-height:1.5}
@@ -198,6 +199,22 @@ footer{color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
 @media(max-width:900px){.modlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:850px){.hero{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.pull-grid{grid-template-columns:1fr 1fr}.story{grid-template-columns:1fr}.badge{width:auto;height:auto;min-height:64px}}
 @media(max-width:560px){.modlist{grid-template-columns:1fr}.pull-grid{grid-template-columns:1fr}.secondary{display:block;margin:14px 0 0}}
+/* ----- section buttons ----- */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.explore{padding-top:26px}
+.pbtns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.pbtn{display:flex;flex-direction:column;gap:4px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;font:inherit;color:var(--lnavy2);min-height:76px;box-shadow:0 4px 14px rgba(16,47,83,.04)}
+.pbtn .pt{font:700 17px/1.25 Caladea,Cambria,Georgia,serif}
+.pbtn .ps{font-size:14px;color:var(--lmuted);line-height:1.35}
+.pbtn:hover{border-color:#c8d2de}
+.pbtn.active{background:var(--lnavy2);border-color:var(--lnavy2);color:#fff;box-shadow:0 10px 24px rgba(15,42,74,.18)}
+.pbtn.active .ps{color:#cfdbea}
+.pbtn:focus-visible{outline:3px solid var(--lgold);outline-offset:2px}
+.ppanel{display:none}.ppanel.active{display:block}
+.phead{font:700 26px/1.2 Georgia,Caladea,serif;color:var(--lnavy2);margin:4px 0 8px}
+@media (prefers-reduced-motion:no-preference){.ppanel.active{animation:pin .25s ease-out}@keyframes pin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+@media(max-width:900px){.pbtns{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.pbtns{grid-template-columns:1fr}.pbtn{min-height:0}}
 /* ----- module access (mentor) ----- */
 .access{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px;margin:12px 0}
 .access label{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border-radius:10px;padding:12px 14px;font-size:15px;cursor:pointer;min-height:44px}
@@ -251,18 +268,27 @@ footer{color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
     </div>
   </div></section>
 
-  <section class="lsec"><div class="lwrap">
-    <h2>What does it mean to be a mentee?</h2>
+  <section class="lsec explore"><div class="lwrap">
+    <h2 class="sr">About this journey</h2>
+    <div class="pbtns" role="tablist" aria-label="About this journey" id="panelBtns">
+      <button type="button" role="tab" class="pbtn active" aria-selected="true" aria-controls="p-mentee" id="pb-mentee" data-panel="mentee"><span class="pt">What does it mean to be a mentee?</span><span class="ps">Curiosity, candour, experimentation</span></button>
+      <button type="button" role="tab" class="pbtn" aria-selected="false" aria-controls="p-history" id="pb-history" data-panel="history"><span class="pt">Mentoring is older than the word “mentor”</span><span class="ps">Four stories of learning through dialogue</span></button>
+      <button type="button" role="tab" class="pbtn" aria-selected="false" aria-controls="p-science" id="pb-science" data-panel="science"><span class="pt">A little science</span><span class="ps">Notice, reframe, experiment</span></button>
+      <button type="button" role="tab" class="pbtn" aria-selected="false" aria-controls="p-journey" id="pb-journey" data-panel="journey"><span class="pt">This journey is pulled by you</span><span class="ps">How the modules and conversations work</span></button>
+    </div>
+    <div class="ppanel active" role="tabpanel" id="p-mentee" aria-labelledby="pb-mentee">
+      <h3 class="phead">What does it mean to be a mentee?</h3>
+
     <p class="sintro">A mentee is not a passive recipient of advice. Strong mentoring works when you bring curiosity, candour and experimentation into the relationship.</p>
     <div class="cards">
       <div class="card accent-top"><h3>Curiosity</h3><p><b>Why do I respond this way?</b><br>Not everything that feels natural is necessarily effective.</p></div>
       <div class="card teal-top"><h3>Candour</h3><p><b>What actually happened?</b><br>Bring the real situation, not the polished version.</p></div>
       <div class="card blue-top"><h3>Experimentation</h3><p><b>What could I try differently?</b><br>Insight becomes leadership only when it changes behaviour.</p></div>
     </div>
-  </div></section>
+    </div>
+    <div class="ppanel" role="tabpanel" id="p-history" aria-labelledby="pb-history">
+      <h3 class="phead">Mentoring is older than the word “mentor”</h3>
 
-  <section class="lsec" style="padding-top:8px"><div class="lwrap">
-    <h2>Mentoring is older than the word “mentor”</h2>
     <p class="sintro">Across civilizations, judgement has often been developed person-to-person: through questions, challenge, observation and reflection.</p>
     <div class="ltabs" role="tablist" id="storyTabs">
       <button class="tabbtn active" role="tab" aria-selected="true" data-tab="nach">Nachiketa &amp; Yama</button>
@@ -275,19 +301,18 @@ footer{color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
     <div id="t-krishna" class="tabpanel card"><div class="story"><div class="badge">Bhagavad<br>Gītā</div><div><h3>Krishna &amp; Arjuna</h3><p>The conversation occurs at a moment of confusion, responsibility and consequence. The mentor does not fight the battle for the mentee; he helps the mentee see the situation, examine duty and choose.</p></div></div></div>
     <div id="t-tata" class="tabpanel card"><div class="story"><div class="badge">Modern<br>India</div><div><h3>J.R.D. Tata &amp; Ratan Tata</h3><p>Mentoring is often less about transferring technical knowledge and more about transmitting judgement, values and ways of carrying responsibility.</p></div></div></div>
     <div class="fun"><b>Fun fact:</b> The English word “mentor” comes from Homer’s <i>Odyssey</i>, but the practice of developing judgement through dialogue is far older and far wider. India’s civilizational traditions contain some of the world’s earliest surviving examples of learning through deep questioning.</div>
-  </div></section>
+    </div>
+    <div class="ppanel" role="tabpanel" id="p-science" aria-labelledby="pb-science">
+      <h3 class="phead">A little science</h3>
 
-  <section class="lsec"><div class="lwrap">
-    <h2>A little science</h2>
     <p class="sintro">The brain becomes efficient by creating patterns. That is useful—but what becomes automatic can eventually become invisible to us. Mentoring helps create the pause needed to notice those defaults and choose more deliberately.</p>
     <div class="cards">
       <div class="card blue-top"><h3>Notice</h3><p>Recognise your habitual response before it runs the situation for you.</p></div>
       <div class="card teal-top"><h3>Reframe</h3><p>Use another mind to test assumptions, widen options and surface blind spots.</p></div>
       <div class="card accent-top"><h3>Experiment</h3><p>Try a different behaviour in real work, observe what changes, and bring the evidence back.</p></div>
     </div>
-  </div></section>
-
-  <section id="journey" class="lsec"><div class="lwrap">
+    </div>
+    <div class="ppanel" role="tabpanel" id="p-journey" aria-labelledby="pb-journey">
     <div class="pull">
       <h2>This journey is pulled by you</h2>
       <p>Before every mentoring conversation, a module will be made available on this portal. <strong>Complete it first.</strong> Then check the availability of your Peopleverse mentor and schedule the mentoring conversation.</p>
@@ -297,11 +322,12 @@ footer{color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
       </ol>
       <p style="margin-top:18px"><strong>Nine modules. One leadership journey.</strong><br>Your pace matters—not because speed is the goal, but because ownership and momentum are part of the evidence. A fast journey without reflection creates little change; a thoughtful journey without movement creates little change either.</p>
     </div>
+    </div>
   </div></section>
 
   <section id="programme" class="lsec"><div class="lwrap">
     <h2>Programme design</h2>
-    <p class="sintro">Nine modules, opened one at a time. Each module becomes available here shortly before its mentoring conversation; until then it shows as <b>Opens later</b>.</p>
+    <p class="sintro">Nine modules, opened one at a time. Each module becomes available here shortly before its mentoring conversation.</p>
     <ol class="modlist" id="modList"></ol>
   </div></section>
 
@@ -313,7 +339,7 @@ footer{color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
     <h2>You are not here to be judged.</h2>
     <p>You are here to become more deliberate. Bring the real situations, uncomfortable questions, decisions you are unsure about, and the moments that went well. Your mentor will bring perspective, challenge and evidence.</p>
     <a class="primary" href="#programme" data-scroll="programme">Begin my journey →</a>
-    <a class="secondary" href="#journey" data-scroll="journey">How it works</a>
+    <a class="secondary" href="#programme" data-panel-open="journey">How it works</a>
     <div class="micro">Peopleverse · Applied Cognitive Science for Business Performance · Dhruva Layer 2 Mentoring</div>
   </div></section>
 </div>
@@ -745,7 +771,7 @@ function renderLanding(){
     const foot=open
       ?`<a class="mopen" href="${m.href}">${done?'Continue':'Start'} module</a><span class="mprog">${done} of 4 steps done</span>`
       :`<span class="lock">${LOCK} Opens later</span>${owner&&m.ready?`<a class="preview" href="${m.href}">Mentor preview →</a>`:''}`;
-    return `<li class="mod ${open?'open':'locked'}"><span class="mno">MODULE ${m.n}</span><h3>${esc(m.title)}</h3><p>${esc(m.desc)}</p><div class="mfoot">${foot}</div></li>`}).join('');
+    return `<li class="mod ${open?'open':'locked'}"><h3 class="mbig">Module ${m.n}</h3><div class="mfoot">${foot}</div></li>`}).join('');
 }
 $('storyTabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;
   for(const x of $('storyTabs').querySelectorAll('.tabbtn')){const on=x===b;x.classList.toggle('active',on);x.setAttribute('aria-selected',on)}
@@ -754,9 +780,18 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-scroll]');
   if(location.hash&&location.hash!=='#home'){history.pushState(null,'','#home');route()}
   const t=$(a.dataset.scroll);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 
+/* ---------- Section buttons ---------- */
+function showPanel(k,focus){
+  for(const b of $('panelBtns').querySelectorAll('.pbtn')){const on=b.dataset.panel===k;b.classList.toggle('active',on);b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on&&focus)b.focus()}
+  for(const p of document.querySelectorAll('.ppanel'))p.classList.toggle('active',p.id==='p-'+k);
+}
+$('panelBtns').addEventListener('click',e=>{const b=e.target.closest('.pbtn');if(b)showPanel(b.dataset.panel)});
+$('panelBtns').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const bs=[...$('panelBtns').querySelectorAll('.pbtn')];const i=bs.findIndex(b=>b.classList.contains('active'));const j=(i+(e.key==='ArrowRight'?1:-1)+bs.length)%bs.length;showPanel(bs[j].dataset.panel,true);e.preventDefault()});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-panel-open]');if(!a)return;e.preventDefault();showPanel(a.dataset.panelOpen);$('panelBtns').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
+
 /* ---------- Module access (mentor) ---------- */
 function renderAccess(){
-  $('accessList').innerHTML=MODULES.map(m=>`<label><input type="checkbox" value="${m.n}" ${isOpen(m.n)?'checked':''} ${m.ready?'':'disabled'}><span><b>Module ${m.n}</b> · ${esc(m.title)}${m.ready?'':'<span class="na">Content not yet added</span>'}</span></label>`).join('');
+  $('accessList').innerHTML=MODULES.map(m=>`<label><input type="checkbox" value="${m.n}" ${isOpen(m.n)?'checked':''} ${m.ready?'':'disabled'}><span><b>Module ${m.n}</b>${m.ready?'<span class="na">Content ready</span>':'<span class="na">Content not yet added</span>'}</span></label>`).join('');
 }
 $('accessForm').addEventListener('submit',async e=>{e.preventDefault();
   const open=[...$('accessList').querySelectorAll('input:checked')].map(i=>+i.value);
