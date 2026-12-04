@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dhruva Mentoring Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caladea:wght@400;700&family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm mentor's workbook — formal, warm, unhurried.
+   IDEA: Dhruva is the pole star; the module is a short night-sky route to it.
+   PICTURE: a four-station star path that lights up gold as each step is done.
+   COLOUR and TYPE: Peopleverse navy field, gold for the star, orange accent, teal for done; Caladea (Cambria) + Carlito (Calibri).
+   LAYOUT: navy band with the path at top; one calm reading column below; mentor table for the owner. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1424);--ink:light-dark(#18233a,#e7ecf5);--soft:light-dark(#5a6680,#a7b2c8);
+--panel:light-dark(#f4f6fa,#151f35);--line:light-dark(#dde2ec,#26324d);
+--navy:#1F3864;--orange:#E07A3F;--gold:#D9A441;--teal:#1E8A72;--azure:#2C6E9E;
+--band:light-dark(#1F3864,#111b33);--accent:light-dark(#b8582a,#f0965f);--ok:light-dark(#1E8A72,#4cc3a5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Carlito,Calibri,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Caladea,Cambria,Georgia,serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(32px,4.4vw,48px)}h2{font-size:32px}h3{font-size:22px;margin-top:1.4em}
+p{margin:0 0 1em}a{color:inherit}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.col{max-width:760px}
+header.band{background:var(--band);color:#fff;padding-bottom:clamp(24px,3vw,40px)}
+.brand{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;font-size:14px;color:#c9d3e8;margin-bottom:22px}
+.brand b{font-family:Caladea,Cambria,serif;font-size:18px;color:#fff;letter-spacing:.06em}
+.lead{color:#d7def0;max-width:640px;font-size:18px}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:0 max(5vw,16px);background:var(--band);border-top:1px solid rgba(255,255,255,.12)}
+nav.tabs a{flex:none;color:#c9d3e8;text-decoration:none;padding:13px 14px;border-bottom:3px solid transparent;font-size:16px;min-height:44px}
+nav.tabs a[aria-current=page]{color:#fff;border-bottom-color:var(--gold)}
+nav.tabs a:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.path{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:0;align-items:start}
+.path li{position:relative;padding-right:12px}
+.path li:not(.star)::before{content:"";position:absolute;top:21px;left:44px;right:0;height:2px;background:rgba(255,255,255,.22)}
+.path li.done:not(.star)::before{background:var(--gold)}
+.path button{all:unset;cursor:pointer;display:block;border-radius:8px;padding:2px 4px 6px 0}
+.path button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.node{position:relative;z-index:1;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(255,255,255,.5);background:var(--band)}
+.done .node{background:var(--gold);border-color:var(--gold)}
+.node svg{width:22px;height:22px}
+.path .t{display:block;font-weight:700;color:#fff;margin-top:10px;font-size:17px}
+.path .s{display:block;font-size:14px;color:#b9c4dc}
+.done .s{color:#f2d58f}
+.star{display:grid;justify-items:center;padding-left:6px}
+.star svg{width:64px;height:64px;filter:drop-shadow(0 0 10px rgba(217,164,65,.55))}
+.star span{font-size:13px;color:#b9c4dc;margin-top:4px;white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){.done .node{animation:glow .9s ease-out}@keyframes glow{from{box-shadow:0 0 0 0 rgba(217,164,65,.7)}to{box-shadow:0 0 0 14px rgba(217,164,65,0)}}}
+@media(max-width:700px){.path{grid-template-columns:1fr}.path li{display:flex;padding:0 0 14px}.path li:not(.star)::before{top:44px;bottom:0;left:21px;right:auto;width:2px;height:auto}.path button{display:flex;gap:14px;align-items:center}.path .t{margin:0}.star{display:none}}
+.status{font-size:14px;color:var(--soft);margin:0 0 18px;min-height:1.4em}
+.note{background:var(--panel);border-left:4px solid var(--azure);padding:14px 18px;border-radius:0 8px 8px 0;margin:0 0 20px;font-size:16px}
+.note.warn{border-left-color:var(--orange)}
+.chap{border-top:1px solid var(--line);padding-top:26px;margin-top:30px}
+.chap:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.kicker{font-size:15px;color:var(--accent);font-weight:700;margin-bottom:6px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin:16px 0 18px}
+.mode{background:var(--panel);border-radius:10px;padding:16px 18px;font-size:16px}
+.mode h4{margin:0 0 6px;font:700 19px/1.2 Caladea,Cambria,serif}
+.mode .when{color:var(--soft);margin-bottom:8px}
+.mode .eg{border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
+.mode .eg b{color:var(--accent);font-weight:700}
+.trap{background:light-dark(#fff5ee,#2a1d16);border-radius:10px;padding:14px 18px;font-size:16px;margin:8px 0 16px}
+.dials{width:100%;max-width:520px;margin:6px 0 16px;display:block}
+.btn{font:700 16px Carlito,Calibri,sans-serif;min-height:44px;padding:10px 20px;border-radius:8px;border:2px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer}
+
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.readmark{display:flex;align-items:center;gap:10px;margin:18px 0 0;font-weight:700}
+.readmark input{width:22px;height:22px;accent-color:var(--teal)}
+fieldset{border:0;padding:0;margin:0 0 22px}
+legend{font-weight:700;margin-bottom:8px;font-size:17px}
+.item{padding:14px 0;border-bottom:1px solid var(--line)}
+.item p{margin:0 0 10px}
+.scale{display:flex;flex-wrap:wrap;gap:6px}
+.scale label{flex:1 1 56px;text-align:center;border:1px solid var(--line);border-radius:8px;padding:8px 4px;cursor:pointer;font-size:14px;min-height:44px;display:grid;place-items:center}
+.scale input{position:absolute;opacity:0;width:1px;height:1px}
+.scale input:checked+span{font-weight:700}
+.scale label:has(input:checked){background:var(--navy);color:#fff;border-color:var(--navy)}
+.scale label:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+.legend{font-size:14px;color:var(--soft);margin-bottom:6px}
+.res{margin:10px 0 24px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:6px 0;font-size:16px}
+.bar .track{height:14px;background:var(--panel);border-radius:7px;overflow:hidden}
+.bar .fill{height:100%;background:var(--azure);border-radius:7px}
+.bar.top .fill{background:var(--orange)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums}
+.q{background:var(--panel);border-radius:10px;padding:18px;margin:0 0 16px}
+.q .opts{display:grid;gap:8px;margin-top:10px}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;font-size:16px;min-height:44px}
+.q input{margin-top:5px;width:18px;height:18px;accent-color:var(--navy);flex:none}
+.q label.right{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.q label.wrong{border-color:var(--orange);box-shadow:inset 4px 0 0 var(--orange)}
+.why{margin-top:10px;font-size:16px;border-top:1px dashed var(--line);padding-top:10px}
+.score{font:700 clamp(40px,7vw,64px)/1 Caladea,Cambria,serif;color:var(--accent)}
+label.f{display:block;font-weight:700;margin:18px 0 6px}
+.hint{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+input[type=text],input[type=date],textarea,select{width:100%;font:16px Carlito,Calibri,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+textarea{min-height:96px;resize:vertical}
+.logform{display:grid;grid-template-columns:10em minmax(0,1fr) 11em;gap:10px;align-items:end}
+@media(max-width:700px){.logform{grid-template-columns:1fr}}
+.log{list-style:none;padding:0;margin:14px 0}
+.log li{border-bottom:1px solid var(--line);padding:10px 0;font-size:16px;display:flex;gap:12px;align-items:flex-start}
+.log .d{color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+.log .tag{background:var(--panel);border-radius:6px;padding:1px 8px;font-size:14px;white-space:nowrap}
+.log button{margin-left:auto;background:none;border:0;color:var(--soft);cursor:pointer;font-size:14px;min-height:32px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft);font-weight:700}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.pick{cursor:pointer}tr.pick:hover{background:var(--panel)}
+.detail{background:var(--panel);border-radius:10px;padding:16px 18px;margin:16px 0;font-size:16px}
+.detail h4{margin:12px 0 4px;font:700 17px Caladea,Cambria,serif}
+.empty{color:var(--soft);font-style:italic}
+footer{color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+.userbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:flex-end;font-size:15px;color:#c9d3e8;margin:-8px 0 14px}
+.userbar b{color:#fff}
+.userbar button{background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:8px;padding:6px 12px;font:15px Carlito,Calibri,sans-serif;cursor:pointer;min-height:36px}
+.login{max-width:420px;margin:0 auto;background:var(--panel);border-radius:14px;padding:28px}
+.login h2{font-size:28px}
+.err{color:var(--accent);font-weight:700;min-height:1.4em;margin:10px 0 0}
+.demo{background:light-dark(#fff8e8,#2a2414);border-left:4px solid var(--gold);padding:12px 16px;border-radius:0 8px 8px 0;font-size:15px;margin:0 0 18px}
+.demo code{font-size:14px}
+#pwBox{max-width:420px}
+[hidden]{display:none!important}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}.bar{grid-template-columns:7.5em minmax(0,1fr) 2.6em}}
+</style>
+<script src="config.js"></script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="brand"><b>PEOPLEVERSE</b><span>Start Small. Build Big.™</span><span>· Dhruva Layer 2 · Mentoring</span></div>
+    <div class="userbar" id="userbar" hidden><span>Signed in as <b id="whoName"></b></span><button type="button" id="pwBtn">Change password</button><button type="button" id="outBtn">Sign out</button></div>
+    <h1>Module 1: Leading by choice, not by habit</h1>
+    <p class="lead">Leadership styles, decision-making styles and conflict management. Read, find your defaults, test yourself on real firm situations, then bring one commitment to the session.</p>
+    <ol class="path" id="path" hidden></ol>
+  </div>
+</header>
+<nav class="tabs" id="tabs" aria-label="Sections" hidden>
+  <a href="#read">1 · Read</a><a href="#defaults">2 · Know your defaults</a><a href="#check">3 · Scenario check</a><a href="#commit">4 · Reflect and commit</a><a href="#mentor" id="mentorTab" hidden>Mentor view</a>
+</nav>
+
+<main class="band"><div class="wrap">
+  <section id="loginView">
+    <form class="login" id="loginForm" autocomplete="on">
+      <h2>Sign in</h2>
+      <div class="demo" id="demoNote" hidden><b>Demo mode.</b> Try user ID <code>partner1</code> (or <code>partner2</code>…<code>partner4</code>, <code>coo</code>) with password <code>demo123</code>. Then sign out and sign in as <code>mentor</code> / <code>mentor123</code> to see the mentor view. Answers stay in this browser only.</div>
+      <label class="f" for="lg-id">User ID</label>
+      <input type="text" id="lg-id" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+      <label class="f" for="lg-pw">Password</label>
+      <input type="password" id="lg-pw" autocomplete="current-password" required>
+      <p style="margin-top:18px"><button class="btn" type="submit" id="lg-btn">Sign in</button></p>
+      <p class="err" id="lg-err" role="alert"></p>
+      <p class="hint">Forgotten your password? Contact your Peopleverse mentor.</p>
+    </form>
+  </section>
+
+  <section id="pwView" hidden>
+    <form class="login" id="pwBox">
+      <h2>Change password</h2>
+      <label class="f" for="pw-cur">Current password</label><input type="password" id="pw-cur" autocomplete="current-password" required>
+      <label class="f" for="pw-new">New password<span class="hint">At least 8 characters.</span></label><input type="password" id="pw-new" autocomplete="new-password" minlength="8" required>
+      <p style="margin-top:18px"><button class="btn" type="submit">Update password</button> <button class="btn ghost" type="button" id="pwCancel">Cancel</button></p>
+      <p class="err" id="pw-err" role="alert"></p>
+    </form>
+  </section>
+
+  <p class="status" id="status" role="status" hidden></p>
+
+  <section id="v-read" class="col" hidden>
+    <div class="note">About 25 minutes of reading. Tick each chapter when you finish it. Your answers on this portal are seen only by you and your Peopleverse mentor.</div>
+    <div id="chapters"></div>
+  </section>
+
+  <section id="v-defaults" class="col" hidden>
+    <h2>Know your defaults</h2>
+    <p>26 short statements. Answer for how you <em>actually</em> behave on a busy week, not how you would like to. There are no right answers. This shows your habits so you can choose deliberately.</p>
+    <p class="legend">1 Rarely · 2 Sometimes · 3 Often · 4 Usually · 5 Almost always</p>
+    <form id="defForm"></form>
+    <div id="defRes"></div>
+  </section>
+
+  <section id="v-check" class="col" hidden>
+    <h2>Scenario check</h2>
+    <p>Eight situations from firm life. Choose the response that fits best. You can submit once; the reasoning for every answer appears after you submit, and we will discuss the differences in the session.</p>
+    <form id="quizForm"></form>
+  </section>
+
+  <section id="v-commit" class="col" hidden>
+    <h2>Reflect and commit</h2>
+    <p>Write this before the session. Short and honest beats long and polished.</p>
+    <form id="commitForm" autocomplete="off">
+      <label class="f" for="c-name">Your name<span class="hint">As you would like your mentor to see it.</span></label>
+      <input type="text" id="c-name" maxlength="80">
+      <label class="f" for="c-learn">One idea from the reading that described me accurately</label>
+      <textarea id="c-learn" maxlength="1500"></textarea>
+      <label class="f" for="c-cost">A recent situation where my default style cost me or my team something</label>
+      <textarea id="c-cost" maxlength="1500"></textarea>
+      <label class="f" for="c-commit">My commitment for the next three weeks<span class="hint">One specific situation, and the style I will choose on purpose.</span></label>
+      <textarea id="c-commit" maxlength="1000"></textarea>
+      <label class="f" for="c-support">Support I need from my mentor</label>
+      <textarea id="c-support" maxlength="1000"></textarea>
+      <p style="margin-top:16px"><button class="btn" type="submit">Save reflection</button> <span id="commitMsg" class="hint" style="display:inline"></span></p>
+    </form>
+    <h3>Practice log</h3>
+    <p>After the session, note each time you consciously chose a style. We review this at the start of the next session.</p>
+    <form id="logForm" class="logform">
+      <div><label class="f" for="l-date">Date</label><input type="date" id="l-date"></div>
+      <div><label class="f" for="l-what">Situation and what happened</label><input type="text" id="l-what" maxlength="300"></div>
+      <div><label class="f" for="l-style">Style I chose</label><select id="l-style"></select></div>
+      <div><button class="btn ghost" type="submit">Add to log</button></div>
+    </form>
+    <ul class="log" id="log"></ul>
+  </section>
+
+  <section id="v-mentor" hidden>
+    <h2>Mentor view</h2>
+    <p>Only mentor accounts can see this page. Select a participant to read their reflection and log.</p>
+    <div class="scroll"><table class="stack" id="mTable"><thead><tr><th>Participant</th><th>Reading</th><th>Leads by</th><th>Decides by</th><th>In conflict</th><th>Scenario score</th><th>Log</th><th>Last active</th></tr></thead><tbody></tbody></table></div>
+    <div id="mDetail"></div>
+    <div class="note" style="margin-top:24px"><b>Adding participants.</b> Create each person's user ID and password in the Firebase console (Authentication › Users › Add user), then send them the portal link and their login. Each participant sees only their own answers; only mentor accounts see this page.</div>
+  </section>
+</div></main>
+<footer class="band"><div class="wrap">Peopleverse · Dhruva Mentoring Programme for RS &amp; Co · Module 1 of the leadership track. Content © Peopleverse; for programme participants only.</div></footer>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+/* ---------- Content ---------- */
+const CHAPTERS=[
+{id:'c1',kicker:'Chapter 1 · Leadership styles',title:'Same leader, four modes',
+intro:'The most common leadership mistake in a professional firm is not a lack of skill. It is using one style for everyone. The style that works depends on two things about the other person for <em>this</em> task: how capable they are, and how committed or confident they feel.',
+modes:[
+['Direct','New person, or a new task. High commitment, little skill yet.','Tell clearly what, how and by when. Show an example. Check at short intervals.','A second-month article assistant doing a first bank reconciliation for a statutory audit.'],
+['Coach','Some skill, confidence wavering.','Explain the why, invite questions, let them try, and still make the final call yourself.','A semi-senior leading a stock-audit visit for the first time.'],
+['Support','Capable, but hesitant, stuck or low on energy.','Listen first. Ask what they think. Share the decision and rebuild ownership.','An experienced manager who has gone quiet after a client complaint about her team.'],
+['Delegate','Capable and committed.','Agree the outcome, limits and checkpoints. Then step back and stay out.','A senior manager who has handled a client\'s tax assessments without error for four years.']],
+trap:'<b>The partner\'s trap:</b> over-directing capable managers (they stop thinking and wait for you) and under-directing new joiners (they guess and rework). Ask before each assignment: <em>which mode does this person need for this task?</em> The answer should depend on the person and the task, not on your mood or workload.'},
+{id:'c2',kicker:'Chapter 2 · Decision-making styles',title:'Choose how you decide before you decide',
+intro:'Every decision has two parts: the answer, and how you arrive at it. Leaders lose trust less often over wrong answers than over the wrong process, such as deciding alone when people expected a say, or holding long discussions when speed was needed.',
+modes:[
+['Decide alone','Urgent, you hold the facts, little need for buy-in.','Decide, then explain the reasoning briefly.','A client\'s board meets tomorrow and needs your view on a disclosure treatment that the standards settle clearly.'],
+['Consult, then decide','Others hold information you need.','Ask the people closest to the work, then decide yourself and explain what you took on board.','Choosing who will lead the team for a new audit client.'],
+['Decide together','Success depends on the commitment of the people who will carry it out.','Set the constraints, then work to agreement with the group.','Changing how timesheets are captured across all teams.'],
+['Delegate the decision','Someone closer to the work is capable of deciding well.','Hand it over with clear boundaries, and accept a different choice from yours.','A manager selecting the sampling approach within the firm\'s audit methodology.']],
+extra:'<h3>Four questions that pick the style</h3><p><b>How urgent is it?</b> <b>How high are the stakes, and can it be reversed?</b> <b>Who actually has the information?</b> <b>Whose commitment do I need for it to work?</b> Urgent, with the facts in your hands, points to deciding alone. When the facts sit with others, consult. When others must carry the decision out, decide together. When someone capable is closer to the work, delegate.</p>',
+trap:'<b>The trust-breaker:</b> asking for views on a decision already made. People notice, and next time they stop offering views. Say which style you are using before the discussion starts: <em>"I\'ve decided; here is why"</em> is more respectful than a fake consultation.'},
+{id:'c3',kicker:'Chapter 3 · Conflict management',title:'Two dials, five ways to handle disagreement',
+intro:'Every response to conflict is a setting of two dials: how firmly you push for your own concern (assertiveness), and how much weight you give to the other person\'s concern (cooperation). Each person has a default setting. Strong leaders know theirs and change it on purpose.',
+dials:true,
+modes:[
+['Compete','High push, low accommodation.','Use when a firm, quick call is needed, or when ethics, independence or compliance is at stake.','Refusing to sign off where independence would be compromised. <b>If overused:</b> people stop bringing you bad news.'],
+['Collaborate','High push, high accommodation.','Use when the issue matters, both sides\' concerns are valid, and there is time to work it through.','Two partners disagree on staffing a shared client during peak season. <b>If overused:</b> everything becomes slow.'],
+['Compromise','Middle on both.','Use when stakes are moderate and a workable answer is needed quickly.','Splitting a senior\'s week across two audits. <b>If overused:</b> nobody is fully satisfied and the issue comes back.'],
+['Avoid','Low on both.','Use when the issue is trivial, or emotions are too high to be productive right now. Postpone, but return to it.','Pausing a heated fee discussion and reconvening tomorrow. <b>If overused:</b> small issues grow into large ones.'],
+['Accommodate','Low push, high accommodation.','Use when the relationship matters more than the point, or when you realise you are wrong.','Letting a manager run an internal process her way. <b>If overused:</b> resentment builds and standards slip.']],
+trap:'<b>Bring to the session:</b> think of the last disagreement that stayed with you. Which dial setting did you use, and which one did the situation call for?'}];
+
+const SA={
+lead:{label:'Leadership style',keys:['Direct','Coach','Support','Delegate'],items:[
+[0,'When someone joins my team, I spell out exactly what to do and how.'],
+[1,'I explain the reasoning behind my instructions and invite questions.'],
+[2,'When a capable person seems stuck or low, I listen before giving answers.'],
+[3,'I hand over complete pieces of work and agree only the checkpoints.'],
+[0,'I check work closely and often, including the work of experienced people.'],
+[1,'I give people tasks slightly beyond them and guide them through.'],
+[2,'I ask team members what they think we should do before I suggest anything.'],
+[3,'Once I have delegated, I resist the urge to step in.']]},
+dec:{label:'Decision style',keys:['Decide alone','Consult','Decide together','Delegate'],items:[
+[0,'In most decisions I prefer to decide quickly myself.'],
+[1,'Before deciding, I ask the people closest to the work for their input.'],
+[2,'For decisions that affect the team, I work to reach agreement before acting.'],
+[3,'I let capable people make decisions within agreed limits.'],
+[0,'I find that discussion usually slows things down.'],
+[1,'I decide after hearing views, and explain what I took on board.'],
+[2,'I would rather take longer than move without the team\'s buy-in.'],
+[3,'I am comfortable when someone decides differently from how I would.']]},
+con:{label:'Conflict mode',keys:['Compete','Collaborate','Compromise','Avoid','Accommodate'],items:[
+[0,'In a disagreement, I hold my position until it is accepted.'],
+[1,'I try to get every concern on the table so we can find a solution that works for both sides.'],
+[2,'I look for a middle ground where each side gives something up.'],
+[3,'I prefer to let tense issues settle before raising them.'],
+[4,'I give way to keep the relationship smooth.'],
+[0,'I argue my case strongly when I believe I am right.'],
+[1,'I will spend extra time on a disagreement to find a genuinely better answer.'],
+[2,'I suggest splitting the difference to keep things moving.'],
+[3,'I steer away from conversations that might become uncomfortable.'],
+[4,'I go along with others\' preferences even when I see it differently.']]}};
+const WATCH={
+'Direct':'You give clarity, but capable people may feel micromanaged. Watch for managers who wait for your instruction.',
+'Coach':'You develop people well. Watch the time it takes, and whether experienced people need you to step back.',
+'Support':'You build trust and ownership. Watch for moments that need a clear, quick instruction from you.',
+'Delegate':'You free up capacity and grow people. Watch that new joiners do not feel left alone.',
+'Decide alone':'You bring speed. Watch for decisions where the people carrying them out needed a voice.',
+'Consult':'A strong balance. Make sure people see how their input shaped the outcome.',
+'Decide together':'You build commitment. Watch for urgent calls that need you to decide.',
+'Compete':'You protect standards. Watch whether people still bring you difficult news.',
+'Collaborate':'You find better answers. Watch the cost in time on low-stakes issues.',
+'Compromise':'You keep things moving. Watch for issues that keep coming back because nobody\'s real concern was solved.',
+'Avoid':'You keep the peace in the short term. Watch for small issues that are growing.',
+'Accommodate':'You protect relationships. Watch for resentment, and for standards slipping.'};
+
+const QUIZ=[
+['A second-month article assistant is doing a first bank reconciliation for a statutory audit and keeps coming back with basic questions. What fits best?',
+['Let them work it out; struggling is how people learn.','Give clear steps and a worked example, and check at agreed points.','Ask what approach they think is best and go with it.','Explain the audit philosophy behind reconciliations in depth first.'],1,
+'They are committed but new to the task, so <b>Direct</b> fits: clear steps, an example and close checkpoints. Delegating or supporting assumes skill they do not have yet. Philosophy can come later, once they have the basics.'],
+['A senior manager has handled one client\'s tax assessments without error for four years. You still review every line before filing. What should change?',
+['Nothing; partner review protects the firm.','Agree the outcomes and checkpoints, and review by exception.','Coach them on how you would approach it.','Ask them whether they feel ready.'],1,
+'They are capable and committed: <b>Delegate</b>. Line-by-line review signals distrust and uses partner time where risk is low. Agree what you will see, and when.'],
+['A capable manager, normally confident, has gone quiet since a client complained about her team. What fits best?',
+['Give her a clear action plan to fix the client relationship.','Leave it; she is experienced and will recover.','Have a private conversation: listen, understand what happened, and decide the next steps with her.','Take the client relationship over yourself for now.'],2,
+'Skill is there and confidence has dropped: <b>Support</b>. Instructions or taking over would confirm her doubt. Listening first rebuilds ownership.'],
+['A client\'s board meets tomorrow and needs your view on a disclosure treatment. The facts are with you and the standards settle the matter clearly. How should you decide?',
+['Decide yourself and explain the reasoning.','Hold a team discussion to reach agreement.','Ask the manager to decide.','Consult two other partners first.'],0,
+'Urgent, the facts are in your hands, and little buy-in is needed: <b>decide alone</b>, then explain. Group processes here add delay without adding quality.'],
+['The firm is changing how timesheets are captured across all teams, and managers will have to make it work day to day. How should you decide?',
+['Decide the new process at partner level and announce it.','Set the constraints, then reach agreement with the managers on the process.','Let each manager decide for their own team.','Choose a system yourself, then ask for feedback.'],1,
+'Success depends on the managers\' commitment: <b>decide together</b> within clear constraints. Announcing it gets compliance at best. Letting each team decide breaks the idea of One RS.'],
+['You have already decided which manager will lead a new client, but you plan to "ask the team for views" at Monday\'s meeting. What is wisest?',
+['Go ahead with the discussion; it makes people feel included.','Announce the decision and the reasoning openly.','Postpone the decision until after the discussion.','Let the team vote, and keep your decision as a fallback.'],1,
+'A consultation after the decision is made is a trust-breaker. Be open: "I\'ve decided; here is why." If you genuinely want input, reopen the decision for real.'],
+['A client CFO presses you to accept an accounting treatment you believe breaks the standards, and hints at the fee relationship. What fits best?',
+['Accept it this once to protect the relationship.','Agree to a halfway treatment.','Hold firm on the standard, explain why, and work with them on compliant ways to present it.','Avoid the topic until after the audit report is signed.'],2,
+'Professional standards are not open to negotiation: this calls for <b>competing</b> on the <em>whether</em>, while collaborating on the <em>how</em>. Accommodating, compromising or avoiding would put the firm and your independence at risk.'],
+['Two partners disagree about which client gets a key senior during peak season. Both clients matter, and you have a week before it bites. What fits best?',
+['Decide yourself and move on.','Split the senior\'s week fifty-fifty.','Bring both partners together, lay out the deadlines and risks, and build a plan that meets both needs.','Wait and see whether they sort it out themselves.'],2,
+'An important issue, valid concerns on both sides, and time available: <b>collaborate</b>. Splitting fifty-fifty is a fallback if collaboration fails. Avoiding lets it escalate in peak week.']];
+
+const ALLSTYLES=[...SA.lead.keys,...SA.dec.keys.filter(k=>!SA.lead.keys.includes(k)),...SA.con.keys];
+
+/* ---------- Storage: demo (this browser) or Firebase (cloud) ---------- */
+const CFG=window.DHRUVA_CONFIG||{};
+const DEMO=!(CFG.firebase&&CFG.firebase.apiKey);
+const DOMAIN=(CFG.userDomain||'dhruva.local').toLowerCase();
+const toEmail=id=>{id=String(id).trim().toLowerCase();return id.includes('@')?id:id+'@'+DOMAIN};
+const MENTORS=(CFG.mentors||[]).map(toEmail);
+
+function demoStore(){
+  const USERS={mentor:'mentor123',coo:'demo123',partner1:'demo123',partner2:'demo123',partner3:'demo123',partner4:'demo123'};
+  const mem={};let me=null,subs=[];
+  const ls={get(k){try{const v=localStorage.getItem(k);return v==null?(mem[k]??null):JSON.parse(v)}catch(e){return mem[k]??null}},
+            set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+  const all=()=>Object.keys(USERS).filter(u=>u!=='mentor').map(u=>({id:u,d:ls.get('dhruva:'+u)})).filter(r=>r.d);
+  const who=()=>me&&{id:me,label:me,mentor:me==='mentor'};
+  return{
+    async restore(){const u=ls.get('dhruva:session');if(u&&USERS[u])me=u;return who()},
+    async login(id,pw){const u=String(id).trim().toLowerCase().split('@')[0];if(!USERS[u]||USERS[u]!==pw)throw {code:'auth/invalid-credential'};me=u;ls.set('dhruva:session',u);return who()},
+    async logout(){me=null;ls.set('dhruva:session',null)},
+    async load(){return ls.get('dhruva:'+me)},
+    async save(d){ls.set('dhruva:'+me,d);const a=all();subs.forEach(f=>f(a))},
+    watchAll(cb){subs.push(cb);cb(all());return()=>{subs=subs.filter(f=>f!==cb)}},
+    async changePassword(){throw {code:'demo'}}};
+}
+
+async function firebaseStore(){
+  const b='https://www.gstatic.com/firebasejs/10.12.2/';
+  const [APP,A,F]=await Promise.all([import(b+'firebase-app.js'),import(b+'firebase-auth.js'),import(b+'firebase-firestore.js')]);
+  const app=APP.initializeApp(CFG.firebase),auth=A.getAuth(app),fs=F.getFirestore(app);
+  let u=null;
+  const who=()=>u&&{id:u.uid,label:u.email.endsWith('@'+DOMAIN)?u.email.split('@')[0]:u.email,mentor:MENTORS.includes(u.email.toLowerCase())};
+  return{
+    restore:()=>new Promise(r=>{const off=A.onAuthStateChanged(auth,x=>{off();u=x;r(who())})}),
+    async login(id,pw){const c=await A.signInWithEmailAndPassword(auth,toEmail(id),pw);u=c.user;return who()},
+    async logout(){await A.signOut(auth);u=null},
+    async load(){const s=await F.getDoc(F.doc(fs,'responses',u.uid));return s.exists()?s.data():null},
+    async save(d){await F.setDoc(F.doc(fs,'responses',u.uid),{...d,userId:who().label})},
+    watchAll(cb,err){return F.onSnapshot(F.collection(fs,'responses'),s=>cb(s.docs.map(x=>({id:x.id,d:x.data()}))),err)},
+    async changePassword(cur,nw){await A.reauthenticateWithCredential(u,A.EmailAuthProvider.credential(u.email,cur));await A.updatePassword(u,nw)}};
+}
+
+/* ---------- State ---------- */
+const EMPTY=()=>({read:{},sa:{},quiz:null,commit:{},log:[]});
+let state=EMPTY();
+let store=null,me=null,owner=false,canSave=false,saving=false,pending=false,unwatch=null;
+const setStatus=t=>{$('status').textContent=t};
+
+async function save(){
+  if(!store||!canSave)return;
+  pending=true;if(saving)return;saving=true;
+  try{while(pending){pending=false;setStatus('Saving…');await store.save({...state,updatedAt:Date.now()})}
+    setStatus(DEMO?'Saved in this browser (demo mode).':'All changes saved.')}
+  catch(e){setStatus('Could not save just now. Your answers are still on screen; check your connection and try again.')}
+  finally{saving=false}
+}
+let tmr=null;const saveSoon=()=>{clearTimeout(tmr);tmr=setTimeout(save,700)};
+
+/* ---------- Derived progress ---------- */
+const saTotal=SA.lead.items.length+SA.dec.items.length+SA.con.items.length;
+const saCount=s=>Object.keys(s||{}).length;
+function steps(s){return[
+ {k:'read',t:'Read',done:CHAPTERS.every(c=>s.read?.[c.id]),s:`${CHAPTERS.filter(c=>s.read?.[c.id]).length} of 3 chapters`},
+ {k:'defaults',t:'Know your defaults',done:saCount(s.sa)>=saTotal,s:`${saCount(s.sa)} of ${saTotal} answered`},
+ {k:'check',t:'Scenario check',done:!!s.quiz,s:s.quiz?`${s.quiz.score} of ${QUIZ.length} correct`:'Not submitted'},
+ {k:'commit',t:'Reflect and commit',done:!!(s.commit?.commitment||'').trim(),s:(s.commit?.commitment||'').trim()?'Commitment written':'Not yet'}]}
+const NODE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.6L18.2 21 12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z" fill="CURR"/></svg>';
+function renderPath(){
+  const st=steps(state);
+  $('path').innerHTML=st.map(x=>`<li class="${x.done?'done':''}"><button data-go="${x.k}"><span class="node">${NODE.replace('CURR',x.done?'#1F3864':'rgba(255,255,255,.55)')}</span><span><span class="t">${x.t}</span><span class="s">${esc(x.s)}</span></span></button></li>`).join('')
+   +`<li class="star"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="rgba(217,164,65,.12)"/><path d="M32 6l6 20 20 6-20 6-6 20-6-20-20-6 20-6z" fill="${st.every(x=>x.done)?'#D9A441':'rgba(217,164,65,.45)'}"/></svg><span>Session ready</span></li>`;
+}
+$('path').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)location.hash=b.dataset.go});
+
+/* ---------- Read ---------- */
+function dialsSvg(){
+  const pts=[['Compete',300,40],['Collaborate',460,40],['Compromise',380,125],['Avoid',300,210],['Accommodate',460,210]];
+  return `<svg class="dials" viewBox="0 0 520 260" role="img" aria-label="Five conflict modes placed on two dials: assertiveness up the side, cooperation along the bottom">
+  <line x1="240" y1="20" x2="240" y2="232" stroke="currentColor" stroke-opacity=".4"/><line x1="240" y1="232" x2="510" y2="232" stroke="currentColor" stroke-opacity=".4"/>
+  <text x="228" y="26" text-anchor="end" font-size="14" fill="currentColor">High push</text><text x="228" y="228" text-anchor="end" font-size="14" fill="currentColor">Low push</text>
+  <text x="18" y="130" font-size="14" fill="currentColor" font-weight="700">Assertiveness</text>
+  <text x="248" y="252" font-size="14" fill="currentColor">Low accommodation</text><text x="510" y="252" text-anchor="end" font-size="14" fill="currentColor">High accommodation</text>
+  ${pts.map(([n,x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="${n==='Collaborate'?'#E07A3F':'#2C6E9E'}"/><text x="${x}" y="${y+24}" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">${n}</text>`).join('')}
+  </svg>`;
+}
+function renderRead(){
+  $('chapters').innerHTML=CHAPTERS.map(c=>`<article class="chap" id="${c.id}">
+   <div class="kicker">${c.kicker}</div><h2>${c.title}</h2><p>${c.intro}</p>${c.dials?dialsSvg():''}
+   <div class="modes">${c.modes.map(m=>`<div class="mode"><h4>${m[0]}</h4><div class="when">${m[1]}</div><div>${m[2]}</div><div class="eg"><b>At the firm:</b> ${m[3]}</div></div>`).join('')}</div>
+   ${c.extra||''}<div class="trap">${c.trap}</div>
+   <label class="readmark"><input type="checkbox" data-read="${c.id}" ${state.read[c.id]?'checked':''}> I have read this chapter</label></article>`).join('');
+}
+$('chapters').addEventListener('change',e=>{const id=e.target.dataset.read;if(!id)return;state.read={...state.read,[id]:e.target.checked};renderPath();save()});
+
+/* ---------- Defaults ---------- */
+const SCALE=['Rarely','Sometimes','Often','Usually','Almost always'];
+function renderDefaults(){
+  let n=0;
+  $('defForm').innerHTML=Object.entries(SA).map(([g,sec])=>`<fieldset><legend>${sec.label}</legend>${sec.items.map((it,i)=>{const key=g+i;n++;return `<div class="item"><p>${n}. ${it[1]}</p><div class="scale" role="radiogroup" aria-label="Statement ${n}">${SCALE.map((s,v)=>`<label><input type="radio" name="${key}" value="${v+1}" ${state.sa[key]==v+1?'checked':''}><span>${v+1}<br>${s}</span></label>`).join('')}</div></div>`}).join('')}</fieldset>`).join('');
+  renderDefRes();
+}
+function profile(s,g){const sec=SA[g];const t=sec.keys.map(()=>0);let any=0;sec.items.forEach((it,i)=>{const v=s.sa?.[g+i];if(v){t[it[0]]+=+v;any++}});
+  return {any,full:any===sec.items.length,scores:sec.keys.map((k,i)=>({k,v:t[i]})),top:any===sec.items.length?sec.keys[t.indexOf(Math.max(...t))]:''}}
+function renderDefRes(){
+  if(saCount(state.sa)<saTotal){$('defRes').innerHTML=`<p class="note">Answer all ${saTotal} statements to see your profile (${saCount(state.sa)} done).</p>`;return}
+  $('defRes').innerHTML='<h3>Your profile</h3><p>Each score is out of 10. Your highest score in each area is your current default, shown in orange.</p>'+Object.keys(SA).map(g=>{const p=profile(state,g);const mx=Math.max(...p.scores.map(x=>x.v));
+   return `<div class="res"><h4 style="margin:0 0 6px;font:700 18px Caladea,Cambria,serif">${SA[g].label}</h4>${p.scores.map(x=>`<div class="bar ${x.v===mx?'top':''}"><span>${x.k}</span><span class="track"><span class="fill" style="width:${x.v*10}%;display:block"></span></span><span class="v">${x.v}</span></div>`).join('')}<p class="hint" style="margin-top:6px"><b>${p.top}:</b> ${WATCH[p.top]||''}</p></div>`}).join('');
+}
+$('defForm').addEventListener('change',e=>{if(e.target.type!=='radio')return;state.sa={...state.sa,[e.target.name]:+e.target.value};renderPath();renderDefRes();saveSoon()});
+
+/* ---------- Quiz ---------- */
+function renderQuiz(){
+  const done=state.quiz;
+  $('quizForm').innerHTML=(done?`<div class="note"><span class="score">${done.score} / ${QUIZ.length}</span><br>Submitted. Read the reasoning for each question below; the ones you missed are good to raise in the session.</div>`:'')
+  +QUIZ.map((q,i)=>`<div class="q"><b>${i+1}. ${q[0]}</b><div class="opts">${q[1].map((o,j)=>{let cls='';if(done){if(j===q[2])cls='right';else if(done.answers[i]===j)cls='wrong'}
+   return `<label class="${cls}"><input type="radio" name="q${i}" value="${j}" ${done?'disabled':''} ${done&&done.answers[i]===j?'checked':''}>${o}</label>`}).join('')}</div>${done?`<div class="why">${q[3]}</div>`:''}</div>`).join('')
+  +(done?'':`<p><button class="btn" type="submit" id="qSubmit">Submit answers</button> <span class="hint" style="display:inline" id="qMsg">Answer all ${QUIZ.length} questions to submit.</span></p>`);
+}
+$('quizForm').addEventListener('submit',e=>{e.preventDefault();if(state.quiz)return;
+  const answers=QUIZ.map((_,i)=>{const r=$('quizForm').querySelector(`input[name=q${i}]:checked`);return r?+r.value:null});
+  if(answers.some(a=>a===null)){$('qMsg').textContent=`${answers.filter(a=>a===null).length} question(s) still unanswered.`;return}
+  state.quiz={answers,score:answers.filter((a,i)=>a===QUIZ[i][2]).length,submittedAt:Date.now()};renderQuiz();renderPath();save();window.scrollTo({top:$('v-check').offsetTop-20})});
+
+/* ---------- Commit and log ---------- */
+const CF={name:'c-name',learn:'c-learn',cost:'c-cost',commitment:'c-commit',support:'c-support'};
+function renderCommit(){for(const[k,id]of Object.entries(CF))$(id).value=state.commit?.[k]||'';
+  $('l-style').innerHTML=ALLSTYLES.map(s=>`<option>${esc(s)}</option>`).join('');
+  if(!$('l-date').value){const d=new Date();$('l-date').value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+  renderLog()}
+function renderLog(){const L=state.log||[];$('log').innerHTML=L.length?L.map((x,i)=>`<li><span class="d">${esc(x.date)}</span><span class="tag">${esc(x.style)}</span><span>${esc(x.what)}</span><button type="button" data-del="${i}" aria-label="Remove entry">Remove</button></li>`).join(''):'<li class="empty">No entries yet.</li>'}
+$('commitForm').addEventListener('submit',e=>{e.preventDefault();const c={};for(const[k,id]of Object.entries(CF))c[k]=$(id).value.trim();state.commit=c;renderPath();save().then(()=>{$('commitMsg').textContent=canSave?'Saved.':''})});
+$('logForm').addEventListener('submit',e=>{e.preventDefault();const what=$('l-what').value.trim();if(!what)return;
+  state.log=[{date:$('l-date').value,style:$('l-style').value,what},...(state.log||[])].slice(0,40);$('l-what').value='';renderLog();save()});
+$('log').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;state.log=state.log.filter((_,i)=>i!=b.dataset.del);renderLog();save()});
+
+/* ---------- Mentor view ---------- */
+let rows=[],pickId=null;
+const fmtDate=t=>{if(!t)return '';const d=new Date(t);return d.toLocaleDateString('en-IN',{day:'numeric',month:'short'})};
+async function renderMentor(){
+  const tb=$('mTable').querySelector('tbody');
+  if(!rows.length){tb.innerHTML='<tr><td colspan="8" class="empty">No participant has saved anything yet.</td></tr>';$('mDetail').innerHTML='';return}
+  const nm=r=>(r.d.commit?.name)||r.d.userId||r.id||'Participant';
+  tb.innerHTML=rows.map(r=>{const d=r.d;const st=steps(d);
+    return `<tr class="pick" data-id="${esc(r.id)}" tabindex="0"><td><b>${esc(nm(r))}</b></td><td class="n">${CHAPTERS.filter(c=>d.read?.[c.id]).length}/3</td><td>${esc(profile(d,'lead').top||'—')}</td><td>${esc(profile(d,'dec').top||'—')}</td><td>${esc(profile(d,'con').top||'—')}</td><td class="n">${d.quiz?esc(d.quiz.score)+' / '+QUIZ.length:'—'}</td><td class="n">${(d.log||[]).length}</td><td class="n">${esc(fmtDate(d.updatedAt))}</td></tr>`}).join('');
+  const r=rows.find(x=>x.id===pickId);
+  if(!r){$('mDetail').innerHTML='';return}
+  const d=r.d,c=d.commit||{};const missed=d.quiz?QUIZ.map((q,i)=>d.quiz.answers[i]===q[2]?null:i+1).filter(Boolean):[];
+  $('mDetail').innerHTML=`<div class="detail"><h3 style="margin-top:0">${esc(nm(r))}</h3>
+   <h4>Scenario questions missed</h4><p>${d.quiz?(missed.length?esc(missed.join(', ')):'None'):'Not submitted'}</p>
+   <h4>An idea that described them</h4><p>${esc(c.learn)||'<span class="empty">Not written</span>'}</p>
+   <h4>Where their default cost them</h4><p>${esc(c.cost)||'<span class="empty">Not written</span>'}</p>
+   <h4>Commitment</h4><p>${esc(c.commitment)||'<span class="empty">Not written</span>'}</p>
+   <h4>Support needed</h4><p>${esc(c.support)||'<span class="empty">Not written</span>'}</p>
+   <h4>Practice log</h4>${(d.log||[]).length?'<ul class="log">'+d.log.map(x=>`<li><span class="d">${esc(x.date)}</span><span class="tag">${esc(x.style)}</span><span>${esc(x.what)}</span></li>`).join('')+'</ul>':'<p class="empty">No entries</p>'}</div>`;
+}
+$('mTable').addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(tr){pickId=tr.dataset.id;renderMentor()}});
+$('mTable').addEventListener('keydown',e=>{if(e.key==='Enter'){const tr=e.target.closest('tr[data-id]');if(tr){pickId=tr.dataset.id;renderMentor()}}});
+
+/* ---------- Router ---------- */
+const VIEWS=['read','defaults','check','commit','mentor'];
+function route(){if(!me)return;let v=location.hash.slice(1);if(!VIEWS.includes(v)||(v==='mentor'&&!owner))v='read';
+  for(const x of VIEWS)$('v-'+x).hidden=x!==v;
+  for(const a of $('tabs').querySelectorAll('a')){if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+}
+window.addEventListener('hashchange',()=>{route();window.scrollTo({top:0})});
+
+function renderAll(){renderPath();renderRead();renderDefaults();renderQuiz();renderCommit();route()}
+
+/* ---------- Sign-in flow ---------- */
+const APPV=['path','tabs','status','userbar'];
+function showApp(on){
+  for(const id of APPV)$(id).hidden=!on;
+  $('loginView').hidden=on;$('pwView').hidden=true;
+  if(!on)for(const x of VIEWS)$('v-'+x).hidden=true;
+}
+async function enter(who){
+  me=who;owner=!!who.mentor;canSave=true;
+  $('whoName').textContent=who.label;$('mentorTab').hidden=!owner;
+  showApp(true);setStatus('Loading your progress…');
+  try{const d=await store.load();
+    state=d?{read:{...(d.read||{})},sa:{...(d.sa||{})},quiz:d.quiz?{...d.quiz,answers:[...d.quiz.answers]}:null,commit:{...(d.commit||{})},log:[...(d.log||[])]}:EMPTY();
+    setStatus(d?'Welcome back. Your progress is restored.':'Your answers save automatically as you go.')}
+  catch(e){canSave=false;state=EMPTY();setStatus('Could not load your saved answers. Check your connection and sign in again.')}
+  renderAll();
+  if(owner){unwatch=store.watchAll(list=>{rows=list.filter(x=>x.d&&x.id!==me.id).sort((a,b)=>(b.d.updatedAt||0)-(a.d.updatedAt||0));renderMentor()},
+    ()=>{$('mDetail').innerHTML='<p class="note warn">Participant data could not be loaded. Check that this account is listed as a mentor in the security rules.</p>'})}
+}
+const AUTHMSG={'auth/invalid-credential':'User ID or password is incorrect.','auth/wrong-password':'User ID or password is incorrect.','auth/user-not-found':'User ID or password is incorrect.','auth/invalid-email':'That user ID is not valid.','auth/too-many-requests':'Too many attempts. Wait a few minutes and try again.','auth/network-request-failed':'No connection. Check your internet and try again.','auth/weak-password':'Choose a password of at least 8 characters.','demo':'Password changes are switched off in demo mode.'};
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('lg-err').textContent='';$('lg-btn').disabled=true;
+  try{const who=await store.login($('lg-id').value,$('lg-pw').value);$('lg-pw').value='';await enter(who)}
+  catch(err){$('lg-err').textContent=AUTHMSG[err&&err.code]||'Could not sign in. Try again.'}
+  finally{$('lg-btn').disabled=false}});
+$('outBtn').addEventListener('click',async()=>{clearTimeout(tmr);if(pending||saving)await save();if(unwatch){unwatch();unwatch=null}
+  await store.logout();me=null;owner=false;state=EMPTY();rows=[];pickId=null;showApp(false);history.replaceState(null,'',location.pathname)});
+$('pwBtn').addEventListener('click',()=>{for(const x of VIEWS)$('v-'+x).hidden=true;$('pwView').hidden=false;$('pw-err').textContent=''});
+$('pwCancel').addEventListener('click',()=>{$('pwView').hidden=true;route()});
+$('pwBox').addEventListener('submit',async e=>{e.preventDefault();$('pw-err').textContent='';
+  try{await store.changePassword($('pw-cur').value,$('pw-new').value);$('pw-cur').value=$('pw-new').value='';$('pwView').hidden=true;route();setStatus('Password updated.')}
+  catch(err){$('pw-err').textContent=AUTHMSG[err&&err.code]||'Could not update the password. Check your current password.'}});
+
+/* ---------- Start ---------- */
+(async()=>{
+  $('demoNote').hidden=!DEMO;
+  try{store=DEMO?demoStore():await firebaseStore();
+    const who=await store.restore();if(who)await enter(who)}
+  catch(e){$('lg-err').textContent='The portal could not reach its server. Check your connection and reload.'}
+})();
+}
+</script>
+</body>
+</html>
