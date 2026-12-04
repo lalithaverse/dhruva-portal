@@ -12,12 +12,11 @@
    PICTURE: a four-station star path that lights up gold as each step is done.
    COLOUR and TYPE: Peopleverse navy field, gold for the star, orange accent, teal for done; Caladea (Cambria) + Carlito (Calibri).
    LAYOUT: navy band with the path at top; one calm reading column below; mentor table for the owner. */
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --bg:light-dark(#ffffff,#0d1424);--ink:light-dark(#18233a,#e7ecf5);--soft:light-dark(#5a6680,#a7b2c8);
 --panel:light-dark(#f4f6fa,#151f35);--line:light-dark(#dde2ec,#26324d);
 --navy:#1F3864;--orange:#E07A3F;--gold:#D9A441;--teal:#1E8A72;--azure:#2C6E9E;
 --band:light-dark(#1F3864,#111b33);--accent:light-dark(#b8582a,#f0965f);--ok:light-dark(#1E8A72,#4cc3a5)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Carlito,Calibri,"Segoe UI",sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Caladea,Cambria,Georgia,serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
@@ -117,48 +116,242 @@ tr.pick{cursor:pointer}tr.pick:hover{background:var(--panel)}
 .detail h4{margin:12px 0 4px;font:700 17px Caladea,Cambria,serif}
 .empty{color:var(--soft);font-style:italic}
 footer{color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
-.userbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:flex-end;font-size:15px;color:#c9d3e8;margin:-8px 0 14px}
-.userbar b{color:#fff}
-.userbar button{background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:8px;padding:6px 12px;font:15px Carlito,Calibri,sans-serif;cursor:pointer;min-height:36px}
 .login{max-width:420px;margin:0 auto;background:var(--panel);border-radius:14px;padding:28px}
 .login h2{font-size:28px}
 .err{color:var(--accent);font-weight:700;min-height:1.4em;margin:10px 0 0}
-.demo{background:light-dark(#fff8e8,#2a2414);border-left:4px solid var(--gold);padding:12px 16px;border-radius:0 8px 8px 0;font-size:15px;margin:0 0 18px}
-.demo code{font-size:14px}
 #pwBox{max-width:420px}
+/* ----- top bar ----- */
+.top{background:#fff;border-bottom:1px solid var(--line);position:relative;z-index:2}
+.topin{max-width:1240px;margin:0 auto;padding:12px max(5vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+.logo{display:flex;align-items:center;text-decoration:none}
+.logo img{height:52px;width:auto;max-width:60vw;display:block}
+.wordmark{display:flex;flex-direction:column;line-height:1.05;color:var(--navy)}
+.wordmark b{font:700 24px Caladea,Cambria,Georgia,serif;letter-spacing:.08em}
+.wordmark small{font-size:13px;color:var(--orange);font-weight:700;margin-top:3px}
+.toptag{font-size:13px;color:var(--navy);font-weight:700;letter-spacing:.02em}
+.userbar{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:15px}
+.ulink{color:var(--navy);font-weight:700;text-decoration:none;padding:8px 2px;border-bottom:2px solid transparent}
+.ulink[aria-current=page]{border-bottom-color:var(--orange)}
+.uname{color:var(--soft)}
+.userbar button{background:#fff;border:1px solid var(--line);color:var(--navy);border-radius:8px;padding:7px 12px;font:15px Carlito,Calibri,sans-serif;cursor:pointer;min-height:38px}
+.userbar button:focus-visible,.ulink:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:760px){.toptag{display:none}.userbar{margin-left:0;width:100%}}
+.crumb{font-size:15px;color:#c9d3e8;margin:0 0 14px}.crumb a{color:#fff}
+/* ----- login ----- */
+.loginwrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;max-width:1040px;margin:clamp(10px,4vw,48px) auto}
+.logintext h1{color:#0f2a4a}.logintext .lead{color:#445160;font-size:19px}
+.login{width:100%}
+@media(max-width:800px){.loginwrap{grid-template-columns:1fr;gap:20px}}
+/* ----- landing (from the Peopleverse journey page) ----- */
+.landing{--lnavy:#14365f;--lnavy2:#0f2a4a;--lorange:#ef7f2d;--lgold:#f1b844;--lteal:#0da6a6;--lblue:#1175b8;--lmuted:#6c7684;background:#f7f9fc;color:#1b2430}
+.lwrap{max-width:1120px;margin:auto;padding:24px max(4vw,16px)}
+.lhero{background:linear-gradient(135deg,#fff 0%,#fff 58%,#f3f7fb 100%);border-bottom:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;padding:24px 0 30px}
+.hello{font:700 clamp(24px,3vw,30px)/1.2 Caladea,Cambria,Georgia,serif;color:var(--lorange);margin:0 0 10px}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--lorange,#ef7f2d);font-weight:800;margin-bottom:12px}
+.landing h1{font-family:Georgia,Caladea,serif;font-size:clamp(34px,4.6vw,48px);line-height:1.07;margin:0 0 16px;color:var(--lnavy2)}
+.landing .lead{font-size:19px;line-height:1.65;color:#445160;margin:0 0 22px;max-width:760px}
+.heroquote{border-left:4px solid var(--lteal);padding:14px 18px;background:#fff;border-radius:10px;box-shadow:0 6px 24px rgba(17,45,78,.06);font-size:18px;color:var(--lnavy2);font-weight:700}
+.heroquote span{color:var(--lorange)}
+.flow-card{background:var(--lnavy2);color:#fff;border-radius:22px;padding:24px;box-shadow:0 14px 36px rgba(15,42,74,.18)}
+.flow-card h3{margin:0 0 8px;font-size:21px;color:#fff}.flow-card p{margin:0 0 16px;color:#d8e4f1;line-height:1.55}
+.flow{display:grid;gap:10px;list-style:none;margin:0;padding:0}.flow li{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.08);padding:11px 12px;border-radius:12px}
+.n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--lorange),var(--lgold));color:#13233b;font-weight:900;font-size:13px}
+.cta{display:inline-block;margin-top:18px;background:linear-gradient(135deg,var(--lorange),var(--lgold));color:#17233a;text-decoration:none;font-weight:800;padding:13px 18px;border-radius:10px}
+.lsec{padding:30px 0}.lsec h2{font-family:Georgia,Caladea,serif;color:var(--lnavy2);font-size:32px;margin:0 0 12px}
+.sintro{color:var(--lmuted);font-size:17px;line-height:1.6;max-width:850px;margin-bottom:20px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 6px 18px rgba(16,47,83,.05)}
+.card h3{margin:0 0 8px;color:var(--lnavy);font-size:19px}.card p{margin:0;color:#566170;line-height:1.55}
+.accent-top{border-top:4px solid var(--lorange)}.teal-top{border-top:4px solid var(--lteal)}.blue-top{border-top:4px solid var(--lblue)}
+.ltabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.tabbtn{border:1px solid var(--line);background:#fff;color:var(--lnavy);font:700 15px Carlito,Calibri,sans-serif;padding:10px 14px;border-radius:999px;cursor:pointer;min-height:44px}
+.tabbtn.active{background:var(--lnavy);color:#fff}.tabbtn:focus-visible{outline:3px solid var(--lgold);outline-offset:2px}
+.tabpanel{display:none}.tabpanel.active{display:block}
+.story{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:start}
+.badge{width:100px;height:100px;border-radius:24px;background:linear-gradient(135deg,#fff2df,#e4f8f5);display:grid;place-items:center;color:var(--lnavy2);font:700 18px Georgia,serif;border:1px solid #e6e8ec;text-align:center;padding:10px}
+.story h3{margin:0 0 8px;color:var(--lnavy2)}.story p{margin:0;color:#55606e;line-height:1.6}
+.fun{background:linear-gradient(135deg,#fff8eb,#eef9f8);border:1px solid #eed9b5;border-radius:16px;padding:20px;margin-top:18px}.fun b{color:var(--lorange)}
+.pull{background:linear-gradient(135deg,#14365f,#0d5666);color:#fff;border-radius:22px;padding:28px}.pull h2{color:#fff}.pull p{color:#e5edf6;line-height:1.62}.pull strong{color:#fff}
+.pull-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0 0;padding:0;list-style:none}
+.pull-grid li{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:13px;text-align:center;font-size:15px;line-height:1.35}
+.modlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.mod{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:6px;min-height:200px}
+.mod .mno{font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--lorange)}
+.mod h3{margin:0;font:700 19px/1.25 Caladea,Cambria,Georgia,serif;color:var(--lnavy2)}
+.mod p{margin:0;color:#566170;font-size:15px;line-height:1.5}
+.mod .mfoot{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.lock{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:#7a8492;background:#f1f4f8;border-radius:999px;padding:5px 12px}
+.lock svg{width:14px;height:14px}
+.mod.locked{background:#fbfcfe}.mod.locked h3{color:#3c4a5c}
+.mod.open{border-top:4px solid var(--lteal);box-shadow:0 8px 22px rgba(13,166,166,.12)}
+.mopen{display:inline-block;background:var(--lnavy);color:#fff;text-decoration:none;font-weight:800;padding:9px 16px;border-radius:9px;font-size:15px}
+.mprog{font-size:14px;color:var(--lteal);font-weight:700}
+.preview{font-size:13px;color:var(--lorange);font-weight:700;text-decoration:none}
+.statement{font-family:Georgia,serif;font-size:clamp(22px,3vw,30px);line-height:1.3;color:var(--lnavy2);text-align:center;padding:28px 20px;background:#fff;border:1px solid var(--line);border-radius:18px}.statement span{color:var(--lorange)}
+.final{text-align:center;padding:30px 0 50px}.final h2{font-family:Georgia,serif;color:var(--lnavy2);font-size:34px;margin-bottom:10px}
+.final p{color:var(--lmuted);font-size:17px;max-width:760px;margin:0 auto 20px;line-height:1.6}
+.primary{display:inline-block;background:var(--lnavy);color:#fff;text-decoration:none;padding:14px 22px;border-radius:10px;font-weight:800}
+.secondary{display:inline-block;margin-left:10px;color:var(--lnavy);text-decoration:none;font-weight:700}
+.micro{font-size:13px;color:#8a929d;margin-top:16px}
+.cta:focus-visible,.primary:focus-visible,.secondary:focus-visible,.mopen:focus-visible{outline:3px solid var(--lgold);outline-offset:3px}
+@media(max-width:900px){.modlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.pull-grid{grid-template-columns:1fr 1fr}.story{grid-template-columns:1fr}.badge{width:auto;height:auto;min-height:64px}}
+@media(max-width:560px){.modlist{grid-template-columns:1fr}.pull-grid{grid-template-columns:1fr}.secondary{display:block;margin:14px 0 0}}
+/* ----- module access (mentor) ----- */
+.access{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px;margin:12px 0}
+.access label{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border-radius:10px;padding:12px 14px;font-size:15px;cursor:pointer;min-height:44px}
+.access input{width:20px;height:20px;accent-color:var(--teal);flex:none;margin-top:2px}
+.access .na{color:var(--soft);font-size:13px;display:block}
 [hidden]{display:none!important}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}.bar{grid-template-columns:7.5em minmax(0,1fr) 2.6em}}
 </style>
-<script src="config.js"></script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header class="band">
-  <div class="wrap">
-    <div class="brand"><b>PEOPLEVERSE</b><span>Start Small. Build Big.™</span><span>· Dhruva Layer 2 · Mentoring</span></div>
-    <div class="userbar" id="userbar" hidden><span>Signed in as <b id="whoName"></b></span><button type="button" id="pwBtn">Change password</button><button type="button" id="outBtn">Sign out</button></div>
-    <h1>Module 1: Leading by choice, not by habit</h1>
-    <p class="lead">Leadership styles, decision-making styles and conflict management. Read, find your defaults, test yourself on real firm situations, then bring one commitment to the session.</p>
-    <ol class="path" id="path" hidden></ol>
+<header class="top">
+  <div class="topin">
+    <a class="logo" href="#home" aria-label="Peopleverse home">
+      <img id="logoImg" src="logo.png" alt="Peopleverse — Start Small. Build Big.™" hidden>
+      <span id="logoTxt" class="wordmark"><b>PEOPLEVERSE</b><small>Start Small. Build Big.™</small></span>
+    </a>
+    <span class="toptag">DHRUVA · LAYER 2 · MENTORING</span>
+    <div class="userbar" id="userbar" hidden>
+      <a href="#home" class="ulink">Home</a>
+      <a href="#mentor" class="ulink" id="mentorTab" hidden>Mentor view</a>
+      <span class="uname" id="whoName"></span>
+      <button type="button" id="pwBtn">Change password</button>
+      <button type="button" id="outBtn">Sign out</button>
+    </div>
   </div>
 </header>
-<nav class="tabs" id="tabs" aria-label="Sections" hidden>
-  <a href="#read">1 · Read</a><a href="#defaults">2 · Know your defaults</a><a href="#check">3 · Scenario check</a><a href="#commit">4 · Reflect and commit</a><a href="#mentor" id="mentorTab" hidden>Mentor view</a>
-</nav>
 
-<main class="band"><div class="wrap">
-  <section id="loginView">
-    <form class="login" id="loginForm" autocomplete="on">
-      <h2>Sign in</h2>
-      <div class="demo" id="demoNote" hidden><b>Demo mode.</b> Try user ID <code>partner1</code> (or <code>partner2</code>…<code>partner4</code>, <code>coo</code>) with password <code>demo123</code>. Then sign out and sign in as <code>mentor</code> / <code>mentor123</code> to see the mentor view. Answers stay in this browser only.</div>
-      <label class="f" for="lg-id">User ID</label>
-      <input type="text" id="lg-id" autocomplete="username" autocapitalize="none" spellcheck="false" required>
-      <label class="f" for="lg-pw">Password</label>
-      <input type="password" id="lg-pw" autocomplete="current-password" required>
-      <p style="margin-top:18px"><button class="btn" type="submit" id="lg-btn">Sign in</button></p>
-      <p class="err" id="lg-err" role="alert"></p>
-      <p class="hint">Forgotten your password? Contact your Peopleverse mentor.</p>
-    </form>
+<div id="landing" class="landing" hidden>
+  <section class="lhero"><div class="lwrap">
+    <div class="hero">
+      <div>
+        <p class="hello">Hello, <span id="helloName"></span></p>
+        <div class="eyebrow">Welcome to your mentoring journey</div>
+        <h1>Better leaders are not given more answers.</h1>
+        <p class="lead">They become better at <b>seeing, choosing and learning</b>. This journey is designed to help you notice your defaults, test your judgement in real work, experiment deliberately and grow through reflection and dialogue.</p>
+        <div class="heroquote">Your mentor can create the conditions. <span>You create the movement.</span></div>
+      </div>
+      <div class="flow-card">
+        <h3>How this journey works</h3>
+        <p>Each cycle starts with a module and ends with a real mentoring conversation.</p>
+        <ol class="flow">
+          <li><span class="n">1</span><span>Complete the learning module</span></li>
+          <li><span class="n">2</span><span>Apply or observe it in real work</span></li>
+          <li><span class="n">3</span><span>Reflect honestly and save evidence</span></li>
+          <li><span class="n">4</span><span>Schedule your Peopleverse mentor</span></li>
+          <li><span class="n">5</span><span>Discuss, experiment, return</span></li>
+        </ol>
+        <a class="cta" href="#programme" data-scroll="programme">See the programme →</a>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="lsec"><div class="lwrap">
+    <h2>What does it mean to be a mentee?</h2>
+    <p class="sintro">A mentee is not a passive recipient of advice. Strong mentoring works when you bring curiosity, candour and experimentation into the relationship.</p>
+    <div class="cards">
+      <div class="card accent-top"><h3>Curiosity</h3><p><b>Why do I respond this way?</b><br>Not everything that feels natural is necessarily effective.</p></div>
+      <div class="card teal-top"><h3>Candour</h3><p><b>What actually happened?</b><br>Bring the real situation, not the polished version.</p></div>
+      <div class="card blue-top"><h3>Experimentation</h3><p><b>What could I try differently?</b><br>Insight becomes leadership only when it changes behaviour.</p></div>
+    </div>
+  </div></section>
+
+  <section class="lsec" style="padding-top:8px"><div class="lwrap">
+    <h2>Mentoring is older than the word “mentor”</h2>
+    <p class="sintro">Across civilizations, judgement has often been developed person-to-person: through questions, challenge, observation and reflection.</p>
+    <div class="ltabs" role="tablist" id="storyTabs">
+      <button class="tabbtn active" role="tab" aria-selected="true" data-tab="nach">Nachiketa &amp; Yama</button>
+      <button class="tabbtn" role="tab" aria-selected="false" data-tab="mait">Maitreyī &amp; Yājñavalkya</button>
+      <button class="tabbtn" role="tab" aria-selected="false" data-tab="krishna">Krishna &amp; Arjuna</button>
+      <button class="tabbtn" role="tab" aria-selected="false" data-tab="tata">J.R.D. &amp; Ratan Tata</button>
+    </div>
+    <div id="t-nach" class="tabpanel active card"><div class="story"><div class="badge">Katha<br>Upanishad</div><div><h3>Nachiketa &amp; Yama</h3><p>Nachiketa refuses easy rewards and stays with a harder question. The mentoring lesson is enduring: <b>a good mentor does not always make the question easier; sometimes the mentor helps the mentee become capable of holding a harder question.</b></p></div></div></div>
+    <div id="t-mait" class="tabpanel card"><div class="story"><div class="badge">Bṛhadāraṇyaka<br>Upanishad</div><div><h3>Maitreyī &amp; Yājñavalkya</h3><p>Maitreyī’s question changes the conversation. The learner is not merely receiving knowledge; the quality of the learner’s question shapes the depth of the learning.</p></div></div></div>
+    <div id="t-krishna" class="tabpanel card"><div class="story"><div class="badge">Bhagavad<br>Gītā</div><div><h3>Krishna &amp; Arjuna</h3><p>The conversation occurs at a moment of confusion, responsibility and consequence. The mentor does not fight the battle for the mentee; he helps the mentee see the situation, examine duty and choose.</p></div></div></div>
+    <div id="t-tata" class="tabpanel card"><div class="story"><div class="badge">Modern<br>India</div><div><h3>J.R.D. Tata &amp; Ratan Tata</h3><p>Mentoring is often less about transferring technical knowledge and more about transmitting judgement, values and ways of carrying responsibility.</p></div></div></div>
+    <div class="fun"><b>Fun fact:</b> The English word “mentor” comes from Homer’s <i>Odyssey</i>, but the practice of developing judgement through dialogue is far older and far wider. India’s civilizational traditions contain some of the world’s earliest surviving examples of learning through deep questioning.</div>
+  </div></section>
+
+  <section class="lsec"><div class="lwrap">
+    <h2>A little science</h2>
+    <p class="sintro">The brain becomes efficient by creating patterns. That is useful—but what becomes automatic can eventually become invisible to us. Mentoring helps create the pause needed to notice those defaults and choose more deliberately.</p>
+    <div class="cards">
+      <div class="card blue-top"><h3>Notice</h3><p>Recognise your habitual response before it runs the situation for you.</p></div>
+      <div class="card teal-top"><h3>Reframe</h3><p>Use another mind to test assumptions, widen options and surface blind spots.</p></div>
+      <div class="card accent-top"><h3>Experiment</h3><p>Try a different behaviour in real work, observe what changes, and bring the evidence back.</p></div>
+    </div>
+  </div></section>
+
+  <section id="journey" class="lsec"><div class="lwrap">
+    <div class="pull">
+      <h2>This journey is pulled by you</h2>
+      <p>Before every mentoring conversation, a module will be made available on this portal. <strong>Complete it first.</strong> Then check the availability of your Peopleverse mentor and schedule the mentoring conversation.</p>
+      <p>We will not push you through the programme. Leadership increasingly requires people to create momentum without being chased. Your development should work the same way.</p>
+      <ol class="pull-grid">
+        <li><b>1</b><br>Log in &amp; complete</li><li><b>2</b><br>Apply in real work</li><li><b>3</b><br>Reflect &amp; save</li><li><b>4</b><br>Schedule mentor</li><li><b>5</b><br>Discuss &amp; experiment</li>
+      </ol>
+      <p style="margin-top:18px"><strong>Nine modules. One leadership journey.</strong><br>Your pace matters—not because speed is the goal, but because ownership and momentum are part of the evidence. A fast journey without reflection creates little change; a thoughtful journey without movement creates little change either.</p>
+    </div>
+  </div></section>
+
+  <section id="programme" class="lsec"><div class="lwrap">
+    <h2>Programme design</h2>
+    <p class="sintro">Nine modules, opened one at a time. Each module becomes available here shortly before its mentoring conversation; until then it shows as <b>Opens later</b>.</p>
+    <ol class="modlist" id="modList"></ol>
+  </div></section>
+
+  <section class="lsec" style="padding-top:8px"><div class="lwrap">
+    <div class="statement">Growth needs both <span>depth</span> and <span>momentum</span>.</div>
+  </div></section>
+
+  <section class="final"><div class="lwrap">
+    <h2>You are not here to be judged.</h2>
+    <p>You are here to become more deliberate. Bring the real situations, uncomfortable questions, decisions you are unsure about, and the moments that went well. Your mentor will bring perspective, challenge and evidence.</p>
+    <a class="primary" href="#programme" data-scroll="programme">Begin my journey →</a>
+    <a class="secondary" href="#journey" data-scroll="journey">How it works</a>
+    <div class="micro">Peopleverse · Applied Cognitive Science for Business Performance · Dhruva Layer 2 Mentoring</div>
+  </div></section>
+</div>
+
+<div id="m1Head" hidden>
+<header class="band">
+  <div class="wrap">
+    <p class="crumb"><a href="#home">← Programme</a> · Module 1 of 9</p>
+    <h1>Module 1: Leading by choice, not by habit</h1>
+    <p class="lead">Leadership styles, decision-making styles and conflict management. Read, find your defaults, test yourself on real firm situations, then bring one commitment to the session.</p>
+    <ol class="path" id="path"></ol>
+  </div>
+</header>
+<nav class="tabs" id="tabs" aria-label="Sections">
+  <a href="#read">1 · Read</a><a href="#defaults">2 · Know your defaults</a><a href="#check">3 · Scenario check</a><a href="#commit">4 · Reflect and commit</a>
+</nav>
+</div>
+
+
+<main class="band" id="mainArea"><div class="wrap">
+  <section id="loginView" hidden>
+    <div class="loginwrap">
+      <div class="logintext">
+        <div class="eyebrow">Dhruva · Layer 2 · Mentoring</div>
+        <h1>Your mentoring journey</h1>
+        <p class="lead">Sign in with the user ID and password shared by your Peopleverse mentor.</p>
+      </div>
+      <form class="login" id="loginForm" autocomplete="on">
+        <h2>Sign in</h2>
+        <label class="f" for="lg-id">User ID</label>
+        <input type="text" id="lg-id" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        <label class="f" for="lg-pw">Password</label>
+        <input type="password" id="lg-pw" autocomplete="current-password" required>
+        <p style="margin-top:18px"><button class="btn" type="submit" id="lg-btn">Sign in</button></p>
+        <p class="err" id="lg-err" role="alert"></p>
+        <p class="hint">Forgotten your password? Contact your Peopleverse mentor.</p>
+      </form>
+    </div>
   </section>
 
   <section id="pwView" hidden>
@@ -221,13 +414,40 @@ footer{color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
 
   <section id="v-mentor" hidden>
     <h2>Mentor view</h2>
-    <p>Only mentor accounts can see this page. Select a participant to read their reflection and log.</p>
+    <p>Only mentor accounts can see this page.</p>
+    <h3 style="margin-top:24px">Module access</h3>
+    <p>Tick a module to open it for all participants. Its card on the programme page then turns into a link. Untick to close it again. Answers are kept either way.</p>
+    <form id="accessForm"><div class="access" id="accessList"></div>
+      <p><button class="btn" type="submit">Save module access</button> <span class="hint" style="display:inline" id="accessMsg"></span></p>
+    </form>
+    <h3 style="margin-top:36px">Participant progress</h3>
+    <p>Select a participant to read their reflection and log.</p>
     <div class="scroll"><table class="stack" id="mTable"><thead><tr><th>Participant</th><th>Reading</th><th>Leads by</th><th>Decides by</th><th>In conflict</th><th>Scenario score</th><th>Log</th><th>Last active</th></tr></thead><tbody></tbody></table></div>
     <div id="mDetail"></div>
-    <div class="note" style="margin-top:24px"><b>Adding participants.</b> Create each person's user ID and password in the Firebase console (Authentication › Users › Add user), then send them the portal link and their login. Each participant sees only their own answers; only mentor accounts see this page.</div>
+    <h3 style="margin-top:40px">Manage logins</h3>
+    <p>Create a user ID and temporary password for each participant, then send them the portal link. Ask them to use <b>Change password</b> after their first sign-in.</p>
+    <div class="scroll"><table class="stack" id="uTable"><thead><tr><th>User ID</th><th>Name</th><th>Role</th><th>Last sign-in</th><th>Has answers</th></tr></thead><tbody></tbody></table></div>
+    <div class="modes" style="margin-top:20px">
+      <form class="mode" id="uAdd" autocomplete="off">
+        <h4>Add a login</h4>
+        <label class="f" for="ua-id">User ID<span class="hint">Lower-case letters, numbers, dot or dash. e.g. rprakash</span></label><input type="text" id="ua-id" autocapitalize="none" spellcheck="false" required>
+        <label class="f" for="ua-name">Name</label><input type="text" id="ua-name" maxlength="80">
+        <label class="f" for="ua-pw">Temporary password<span class="hint">At least 8 characters.</span></label><input type="text" id="ua-pw" minlength="8" required>
+        <label class="f" for="ua-role">Role</label><select id="ua-role"><option value="participant">Participant</option><option value="mentor">Mentor (sees everyone)</option></select>
+        <p style="margin-top:14px"><button class="btn" type="submit">Add login</button></p><p class="err" id="ua-msg" role="status"></p>
+      </form>
+      <form class="mode" id="uReset" autocomplete="off">
+        <h4>Reset password or remove</h4>
+        <label class="f" for="ur-id">User</label><select id="ur-id"></select>
+        <label class="f" for="ur-pw">New temporary password</label><input type="text" id="ur-pw" minlength="8">
+        <p style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px"><button class="btn" type="submit">Reset password</button><button class="btn ghost" type="button" id="ur-del">Remove login</button></p>
+        <p class="err" id="ur-msg" role="status"></p>
+        <p class="hint">Removing a login keeps that person's answers in this view.</p>
+      </form>
+    </div>
   </section>
 </div></main>
-<footer class="band"><div class="wrap">Peopleverse · Dhruva Mentoring Programme for RS &amp; Co · Module 1 of the leadership track. Content © Peopleverse; for programme participants only.</div></footer>
+<footer class="band"><div class="wrap">Peopleverse · Start Small. Build Big.™ · Dhruva Layer 2 Mentoring for RS &amp; Co · Programme content for participants only.</div></footer>
 
 <script>
 {
@@ -334,22 +554,31 @@ const QUIZ=[
 ['Decide yourself and move on.','Split the senior\'s week fifty-fifty.','Bring both partners together, lay out the deadlines and risks, and build a plan that meets both needs.','Wait and see whether they sort it out themselves.'],2,
 'An important issue, valid concerns on both sides, and time available: <b>collaborate</b>. Splitting fifty-fifty is a fallback if collaboration fails. Avoiding lets it escalate in peak week.']];
 
+/* Programme design: nine modules. 'ready' marks modules whose content exists in this portal. */
+const MODULES=[
+ {n:1,title:'Leading by choice, not by habit',desc:'Leadership styles, decision-making styles and conflict management: notice your defaults and choose deliberately.',ready:true,href:'#read'},
+ {n:2,title:'Delegation and trust',desc:'Letting go without losing control: handing over ownership, not just tasks, and reviewing by exception.'},
+ {n:3,title:'Feedback and difficult conversations',desc:'Saying the hard thing early, clearly and with respect, and hearing it in return.'},
+ {n:4,title:'Coaching the second line',desc:'Growing managers into leaders through questions, stretch assignments and one-on-ones.'},
+ {n:5,title:'Influence and client trust',desc:'Moving clients and colleagues without positional authority; from compliance provider to trusted advisor.'},
+ {n:6,title:'Judgement under pressure',desc:'Decision quality in busy season: biases, risk, and knowing when to slow down.'},
+ {n:7,title:'Leading change, building consistency',desc:'Turning new ways of working into daily habit, so every client gets the same RS experience.'},
+ {n:8,title:'Personal effectiveness and energy',desc:'Time, focus and energy at partner level: protecting the work only you can do.'},
+ {n:9,title:'Legacy and succession',desc:'Building an institution, not a following: preparing others to carry the firm forward.'}];
+const LOCK='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2h.5a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h.5Zm1.5 0h4V5a2 2 0 0 0-4 0v2Z" fill="currentColor"/></svg>';
 const ALLSTYLES=[...SA.lead.keys,...SA.dec.keys.filter(k=>!SA.lead.keys.includes(k)),...SA.con.keys];
 
-/* ---------- Storage: demo (this browser) or Firebase (cloud) ---------- */
-const CFG=window.DHRUVA_CONFIG||{};
-const DEMO=!(CFG.firebase&&CFG.firebase.apiKey);
-const DOMAIN=(CFG.userDomain||'dhruva.local').toLowerCase();
-const toEmail=id=>{id=String(id).trim().toLowerCase();return id.includes('@')?id:id+'@'+DOMAIN};
-const MENTORS=(CFG.mentors||[]).map(toEmail);
+/* ---------- Storage: demo (this browser) or the portal's own server ---------- */
+let DEMO=true;
 
 function demoStore(){
   const USERS={mentor:'mentor123',coo:'demo123',partner1:'demo123',partner2:'demo123',partner3:'demo123',partner4:'demo123'};
+  const NAMES={mentor:'Peopleverse Mentor',coo:'COO (demo)',partner1:'Partner One',partner2:'Partner Two',partner3:'Partner Three',partner4:'Partner Four'};
   const mem={};let me=null,subs=[];
   const ls={get(k){try{const v=localStorage.getItem(k);return v==null?(mem[k]??null):JSON.parse(v)}catch(e){return mem[k]??null}},
             set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
   const all=()=>Object.keys(USERS).filter(u=>u!=='mentor').map(u=>({id:u,d:ls.get('dhruva:'+u)})).filter(r=>r.d);
-  const who=()=>me&&{id:me,label:me,mentor:me==='mentor'};
+  const who=()=>me&&{id:me,label:me,name:NAMES[me],mentor:me==='mentor'};
   return{
     async restore(){const u=ls.get('dhruva:session');if(u&&USERS[u])me=u;return who()},
     async login(id,pw){const u=String(id).trim().toLowerCase().split('@')[0];if(!USERS[u]||USERS[u]!==pw)throw {code:'auth/invalid-credential'};me=u;ls.set('dhruva:session',u);return who()},
@@ -357,28 +586,41 @@ function demoStore(){
     async load(){return ls.get('dhruva:'+me)},
     async save(d){ls.set('dhruva:'+me,d);const a=all();subs.forEach(f=>f(a))},
     watchAll(cb){subs.push(cb);cb(all());return()=>{subs=subs.filter(f=>f!==cb)}},
-    async changePassword(){throw {code:'demo'}}};
+    async changePassword(){throw {code:'demo'}},
+    async getSettings(){return ls.get('dhruva:settings')||{openModules:[]}},
+    async setSettings(v){ls.set('dhruva:settings',v)},
+    users:{list:async()=>({items:Object.keys(USERS).map(id=>({id,name:'',role:id==='mentor'?'mentor':'participant',lastLogin:null,hasData:!!ls.get('dhruva:'+id)}))}),
+      add:async()=>{throw {code:'demo'}},reset:async()=>{throw {code:'demo'}},remove:async()=>{throw {code:'demo'}}}};
 }
 
-async function firebaseStore(){
-  const b='https://www.gstatic.com/firebasejs/10.12.2/';
-  const [APP,A,F]=await Promise.all([import(b+'firebase-app.js'),import(b+'firebase-auth.js'),import(b+'firebase-firestore.js')]);
-  const app=APP.initializeApp(CFG.firebase),auth=A.getAuth(app),fs=F.getFirestore(app);
-  let u=null;
-  const who=()=>u&&{id:u.uid,label:u.email.endsWith('@'+DOMAIN)?u.email.split('@')[0]:u.email,mentor:MENTORS.includes(u.email.toLowerCase())};
+function apiStore(){
+  const j=async(method,url,body)=>{
+    const r=await fetch(url,{method,credentials:'same-origin',headers:{'Content-Type':'application/json','X-Dhruva':'1'},body:body?JSON.stringify(body):undefined});
+    const d=await r.json().catch(()=>({}));if(!r.ok)throw {code:d.code||('http'+r.status)};return d};
   return{
-    restore:()=>new Promise(r=>{const off=A.onAuthStateChanged(auth,x=>{off();u=x;r(who())})}),
-    async login(id,pw){const c=await A.signInWithEmailAndPassword(auth,toEmail(id),pw);u=c.user;return who()},
-    async logout(){await A.signOut(auth);u=null},
-    async load(){const s=await F.getDoc(F.doc(fs,'responses',u.uid));return s.exists()?s.data():null},
-    async save(d){await F.setDoc(F.doc(fs,'responses',u.uid),{...d,userId:who().label})},
-    watchAll(cb,err){return F.onSnapshot(F.collection(fs,'responses'),s=>cb(s.docs.map(x=>({id:x.id,d:x.data()}))),err)},
-    async changePassword(cur,nw){await A.reauthenticateWithCredential(u,A.EmailAuthProvider.credential(u.email,cur));await A.updatePassword(u,nw)}};
+    async restore(){try{return await j('GET','/api/me')}catch(e){return null}},
+    login:(id,pw)=>j('POST','/api/login',{id,pw}),
+    async logout(){await j('POST','/api/logout').catch(()=>{})},
+    async load(){return (await j('GET','/api/responses/me')).data},
+    async save(d){await j('PUT','/api/responses/me',{data:d})},
+    watchAll(cb,err){let live=true;const tick=async()=>{if(!live)return;try{cb((await j('GET','/api/responses')).items)}catch(e){err&&err(e)}};
+      tick();const t=setInterval(tick,30000);return()=>{live=false;clearInterval(t)}},
+    changePassword:(cur,nw)=>j('POST','/api/password',{cur,nw}),
+    getSettings:()=>j('GET','/api/settings'),
+    setSettings:v=>j('PUT','/api/settings',v),
+    users:{list:()=>j('GET','/api/users'),add:b=>j('POST','/api/users',b),
+      reset:(id,pw)=>j('POST','/api/users/'+encodeURIComponent(id)+'/reset',{pw}),
+      remove:id=>j('DELETE','/api/users/'+encodeURIComponent(id))}};
+}
+async function hasServer(){
+  if(!/^https?:$/.test(location.protocol))return false;
+  try{const r=await fetch('/api/health',{cache:'no-store'});if(!r.ok)return false;const d=await r.json();return d&&d.app==='dhruva'}catch(e){return false}
 }
 
 /* ---------- State ---------- */
 const EMPTY=()=>({read:{},sa:{},quiz:null,commit:{},log:[]});
 let state=EMPTY();
+let settings={openModules:[]};
 let store=null,me=null,owner=false,canSave=false,saving=false,pending=false,unwatch=null;
 const setStatus=t=>{$('status').textContent=t};
 
@@ -475,7 +717,7 @@ const fmtDate=t=>{if(!t)return '';const d=new Date(t);return d.toLocaleDateStrin
 async function renderMentor(){
   const tb=$('mTable').querySelector('tbody');
   if(!rows.length){tb.innerHTML='<tr><td colspan="8" class="empty">No participant has saved anything yet.</td></tr>';$('mDetail').innerHTML='';return}
-  const nm=r=>(r.d.commit?.name)||r.d.userId||r.id||'Participant';
+  const nm=r=>((r.d.commit?.name)||r.d.userName||r.d.userId||r.id||'Participant')+(r.d.removed?' (login removed)':'');
   tb.innerHTML=rows.map(r=>{const d=r.d;const st=steps(d);
     return `<tr class="pick" data-id="${esc(r.id)}" tabindex="0"><td><b>${esc(nm(r))}</b></td><td class="n">${CHAPTERS.filter(c=>d.read?.[c.id]).length}/3</td><td>${esc(profile(d,'lead').top||'—')}</td><td>${esc(profile(d,'dec').top||'—')}</td><td>${esc(profile(d,'con').top||'—')}</td><td class="n">${d.quiz?esc(d.quiz.score)+' / '+QUIZ.length:'—'}</td><td class="n">${(d.log||[]).length}</td><td class="n">${esc(fmtDate(d.updatedAt))}</td></tr>`}).join('');
   const r=rows.find(x=>x.id===pickId);
@@ -492,53 +734,115 @@ async function renderMentor(){
 $('mTable').addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(tr){pickId=tr.dataset.id;renderMentor()}});
 $('mTable').addEventListener('keydown',e=>{if(e.key==='Enter'){const tr=e.target.closest('tr[data-id]');if(tr){pickId=tr.dataset.id;renderMentor()}}});
 
+/* ---------- Landing ---------- */
+const isOpen=n=>(settings.openModules||[]).includes(n);
+const canEnter=n=>{const m=MODULES.find(x=>x.n===n);return !!(m&&m.ready&&(isOpen(n)||owner))};
+function renderLanding(){
+  $('helloName').textContent=(me&&(me.name||me.label))||'';
+  const st=steps(state),done=st.filter(x=>x.done).length;
+  $('modList').innerHTML=MODULES.map(m=>{
+    const open=m.ready&&isOpen(m.n);
+    const foot=open
+      ?`<a class="mopen" href="${m.href}">${done?'Continue':'Start'} module</a><span class="mprog">${done} of 4 steps done</span>`
+      :`<span class="lock">${LOCK} Opens later</span>${owner&&m.ready?`<a class="preview" href="${m.href}">Mentor preview →</a>`:''}`;
+    return `<li class="mod ${open?'open':'locked'}"><span class="mno">MODULE ${m.n}</span><h3>${esc(m.title)}</h3><p>${esc(m.desc)}</p><div class="mfoot">${foot}</div></li>`}).join('');
+}
+$('storyTabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;
+  for(const x of $('storyTabs').querySelectorAll('.tabbtn')){const on=x===b;x.classList.toggle('active',on);x.setAttribute('aria-selected',on)}
+  for(const p of document.querySelectorAll('.tabpanel'))p.classList.toggle('active',p.id==='t-'+b.dataset.tab)});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-scroll]');if(!a)return;e.preventDefault();
+  if(location.hash&&location.hash!=='#home'){history.pushState(null,'','#home');route()}
+  const t=$(a.dataset.scroll);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+
+/* ---------- Module access (mentor) ---------- */
+function renderAccess(){
+  $('accessList').innerHTML=MODULES.map(m=>`<label><input type="checkbox" value="${m.n}" ${isOpen(m.n)?'checked':''} ${m.ready?'':'disabled'}><span><b>Module ${m.n}</b> · ${esc(m.title)}${m.ready?'':'<span class="na">Content not yet added</span>'}</span></label>`).join('');
+}
+$('accessForm').addEventListener('submit',async e=>{e.preventDefault();
+  const open=[...$('accessList').querySelectorAll('input:checked')].map(i=>+i.value);
+  try{await store.setSettings({openModules:open});settings={openModules:open};$('accessMsg').textContent=open.length?`Open now: Module ${open.join(', ')}.`:'All modules are closed.';renderLanding()}
+  catch(err){$('accessMsg').textContent=msg(err)}});
+
 /* ---------- Router ---------- */
-const VIEWS=['read','defaults','check','commit','mentor'];
-function route(){if(!me)return;let v=location.hash.slice(1);if(!VIEWS.includes(v)||(v==='mentor'&&!owner))v='read';
+const MODV=['read','defaults','check','commit'];
+const VIEWS=[...MODV,'mentor'];
+function route(){
+  if(!me)return;
+  let v=location.hash.slice(1)||'home';
+  if(MODV.includes(v)&&!canEnter(1))v='home';
+  if(v==='mentor'&&!owner)v='home';
+  if(!MODV.includes(v)&&v!=='mentor')v='home';
+  const home=v==='home',inMod=MODV.includes(v);
+  $('landing').hidden=!home;$('m1Head').hidden=!inMod;$('mainArea').hidden=home;
+  $('status').hidden=!inMod;$('pwView').hidden=true;
   for(const x of VIEWS)$('v-'+x).hidden=x!==v;
   for(const a of $('tabs').querySelectorAll('a')){if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+  for(const a of $('userbar').querySelectorAll('.ulink')){const h=a.getAttribute('href');if(h==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+  if(home)renderLanding();
 }
 window.addEventListener('hashchange',()=>{route();window.scrollTo({top:0})});
 
-function renderAll(){renderPath();renderRead();renderDefaults();renderQuiz();renderCommit();route()}
+function renderAll(){renderPath();renderRead();renderDefaults();renderQuiz();renderCommit();renderLanding();if(owner)renderAccess();route()}
 
 /* ---------- Sign-in flow ---------- */
-const APPV=['path','tabs','status','userbar'];
 function showApp(on){
-  for(const id of APPV)$(id).hidden=!on;
-  $('loginView').hidden=on;$('pwView').hidden=true;
-  if(!on)for(const x of VIEWS)$('v-'+x).hidden=true;
+  $('userbar').hidden=!on;$('loginView').hidden=on;$('pwView').hidden=true;
+  if(!on){$('landing').hidden=true;$('m1Head').hidden=true;$('mainArea').hidden=false;$('status').hidden=true;for(const x of VIEWS)$('v-'+x).hidden=true}
 }
 async function enter(who){
   me=who;owner=!!who.mentor;canSave=true;
-  $('whoName').textContent=who.label;$('mentorTab').hidden=!owner;
+  $('whoName').textContent=who.name||who.label;$('mentorTab').hidden=!owner;
   showApp(true);setStatus('Loading your progress…');
+  try{settings=await store.getSettings()||{openModules:[]}}catch(e){settings={openModules:[]}}
   try{const d=await store.load();
     state=d?{read:{...(d.read||{})},sa:{...(d.sa||{})},quiz:d.quiz?{...d.quiz,answers:[...d.quiz.answers]}:null,commit:{...(d.commit||{})},log:[...(d.log||[])]}:EMPTY();
     setStatus(d?'Welcome back. Your progress is restored.':'Your answers save automatically as you go.')}
   catch(e){canSave=false;state=EMPTY();setStatus('Could not load your saved answers. Check your connection and sign in again.')}
   renderAll();
   if(owner){unwatch=store.watchAll(list=>{rows=list.filter(x=>x.d&&x.id!==me.id).sort((a,b)=>(b.d.updatedAt||0)-(a.d.updatedAt||0));renderMentor()},
-    ()=>{$('mDetail').innerHTML='<p class="note warn">Participant data could not be loaded. Check that this account is listed as a mentor in the security rules.</p>'})}
+    ()=>{$('mDetail').innerHTML='<p class="note warn">Participant data could not be loaded. Check your connection, then reload.</p>'});renderUsers()}
 }
-const AUTHMSG={'auth/invalid-credential':'User ID or password is incorrect.','auth/wrong-password':'User ID or password is incorrect.','auth/user-not-found':'User ID or password is incorrect.','auth/invalid-email':'That user ID is not valid.','auth/too-many-requests':'Too many attempts. Wait a few minutes and try again.','auth/network-request-failed':'No connection. Check your internet and try again.','auth/weak-password':'Choose a password of at least 8 characters.','demo':'Password changes are switched off in demo mode.'};
+const AUTHMSG={'auth/invalid-credential':'User ID or password is incorrect.','bad_login':'User ID or password is incorrect.','locked':'Too many attempts. Wait five minutes and try again.','weak':'Choose a password of at least 8 characters.','bad_current':'Your current password is not correct.','exists':'That user ID already exists.','bad_id':'Use 2–40 lower-case letters, numbers, dots or dashes.','cannot_remove':'The main mentor login cannot be removed.','signed_out':'Your session has ended. Sign in again.','demo':'This is switched off in demo mode.'};
+const msg=e=>AUTHMSG[e&&e.code]||'Something went wrong. Check your connection and try again.';
+
+/* ---------- Manage logins (mentor) ---------- */
+let delArmed=false;
+async function renderUsers(){
+  if(!store||!store.users)return;
+  let items=[];try{items=(await store.users.list()).items}catch(e){$('ur-msg').textContent=msg(e);return}
+  $('uTable').querySelector('tbody').innerHTML=items.map(u=>`<tr><td><b>${esc(u.id)}</b></td><td>${esc(u.name)||'—'}</td><td>${u.role==='mentor'?'Mentor':'Participant'}</td><td class="n">${u.lastLogin?esc(fmtDate(u.lastLogin)):'Never'}</td><td>${u.hasData?'Yes':'—'}</td></tr>`).join('');
+  $('ur-id').innerHTML=items.filter(u=>u.id!==me.id).map(u=>`<option value="${esc(u.id)}">${esc(u.id)}${u.name?' · '+esc(u.name):''}</option>`).join('');
+}
+$('uAdd').addEventListener('submit',async e=>{e.preventDefault();$('ua-msg').textContent='';
+  const id=$('ua-id').value.trim().toLowerCase();
+  try{await store.users.add({id,name:$('ua-name').value.trim(),pw:$('ua-pw').value,role:$('ua-role').value});
+    $('ua-msg').textContent=`Added. Send ${id} the portal link and their temporary password.`;$('ua-id').value=$('ua-name').value=$('ua-pw').value='';renderUsers()}
+  catch(err){$('ua-msg').textContent=msg(err)}});
+$('uReset').addEventListener('submit',async e=>{e.preventDefault();$('ur-msg').textContent='';const id=$('ur-id').value;if(!id)return;
+  try{await store.users.reset(id,$('ur-pw').value);$('ur-msg').textContent=`Password reset for ${id}. They are signed out everywhere.`;$('ur-pw').value=''}
+  catch(err){$('ur-msg').textContent=msg(err)}});
+$('ur-del').addEventListener('click',async()=>{const id=$('ur-id').value;if(!id)return;
+  if(!delArmed){delArmed=true;$('ur-del').textContent=`Confirm: remove ${id}`;setTimeout(()=>{delArmed=false;$('ur-del').textContent='Remove login'},6000);return}
+  delArmed=false;$('ur-del').textContent='Remove login';
+  try{await store.users.remove(id);$('ur-msg').textContent=`Removed the login for ${id}.`;renderUsers()}catch(err){$('ur-msg').textContent=msg(err)}});
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('lg-err').textContent='';$('lg-btn').disabled=true;
   try{const who=await store.login($('lg-id').value,$('lg-pw').value);$('lg-pw').value='';await enter(who)}
-  catch(err){$('lg-err').textContent=AUTHMSG[err&&err.code]||'Could not sign in. Try again.'}
+  catch(err){$('lg-err').textContent=msg(err)}
   finally{$('lg-btn').disabled=false}});
 $('outBtn').addEventListener('click',async()=>{clearTimeout(tmr);if(pending||saving)await save();if(unwatch){unwatch();unwatch=null}
-  await store.logout();me=null;owner=false;state=EMPTY();rows=[];pickId=null;showApp(false);history.replaceState(null,'',location.pathname)});
-$('pwBtn').addEventListener('click',()=>{for(const x of VIEWS)$('v-'+x).hidden=true;$('pwView').hidden=false;$('pw-err').textContent=''});
+  await store.logout();me=null;owner=false;state=EMPTY();settings={openModules:[]};rows=[];pickId=null;history.replaceState(null,'',location.pathname);showApp(false)});
+$('pwBtn').addEventListener('click',()=>{$('landing').hidden=true;$('m1Head').hidden=true;$('mainArea').hidden=false;$('status').hidden=true;for(const x of VIEWS)$('v-'+x).hidden=true;$('pwView').hidden=false;$('pw-err').textContent='';window.scrollTo({top:0})});
 $('pwCancel').addEventListener('click',()=>{$('pwView').hidden=true;route()});
 $('pwBox').addEventListener('submit',async e=>{e.preventDefault();$('pw-err').textContent='';
-  try{await store.changePassword($('pw-cur').value,$('pw-new').value);$('pw-cur').value=$('pw-new').value='';$('pwView').hidden=true;route();setStatus('Password updated.')}
-  catch(err){$('pw-err').textContent=AUTHMSG[err&&err.code]||'Could not update the password. Check your current password.'}});
+  try{await store.changePassword($('pw-cur').value,$('pw-new').value);$('pw-cur').value=$('pw-new').value='';$('pw-err').textContent='Password updated.';setTimeout(()=>{if(!$('pwView').hidden)route()},1500)}
+  catch(err){$('pw-err').textContent=msg(err)}});
 
 /* ---------- Start ---------- */
 (async()=>{
-  $('demoNote').hidden=!DEMO;
-  try{store=DEMO?demoStore():await firebaseStore();
-    const who=await store.restore();if(who)await enter(who)}
+  const li=$('logoImg');li.addEventListener('load',()=>{li.hidden=false;$('logoTxt').hidden=true});li.addEventListener('error',()=>{li.hidden=true;$('logoTxt').hidden=false});if(li.complete&&li.naturalWidth){li.hidden=false;$('logoTxt').hidden=true}
+  DEMO=!(await hasServer());
+  try{store=DEMO?demoStore():apiStore();
+    const who=await store.restore();if(who)await enter(who);else showApp(false)}
   catch(e){$('lg-err').textContent='The portal could not reach its server. Check your connection and reload.'}
 })();
 }
