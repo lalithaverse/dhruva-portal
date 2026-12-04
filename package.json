@@ -1,0 +1,13 @@
+{
+  "name": "dhruva-mentoring-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Peopleverse Dhruva mentoring portal with built-in user ID and password logins",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
